@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>СтройСейлс — сравнение цен на стройматериалы: Орёл, Липецк, Курск, Тула, Брянск, Москва</title>
+<meta name="description" content="СтройСейлс сравнивает цены на стройматериалы в магазинах Орла, Липецка, Курска, Тулы, Брянска и Москвы: цемент, песок, кирпич, газоблок, ГКЛ, ламинат. Калькулятор расхода материалов и история цен.">
+<meta property="og:title" content="СтройСейлс — цены на стройматериалы по городам">
+<meta property="og:description" content="Сравнение цен в стройбазах вашего города + калькулятор расхода материалов">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e64a19">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e64a19'/%3E%3Cpath d='M22 14h20v14h10L32 50 12 28h10z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href='data:application/manifest+json,{"name":"СтройСейлс","short_name":"СтройСейлс","display":"standalone","background_color":"%23fff","theme_color":"%23e64a19","icons":[]}'>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#22242a;--mut:#6b7280;--line:#e5e7eb;--acc:#e64a19;--acc2:#ff6d2e;--ok:#16a34a;--warn:#d97706;--bad:#dc2626;--chip:#eef0f3}
+[data-theme=dark]{--bg:#14161a;--card:#1d2026;--tx:#e8eaed;--mut:#9aa1ac;--line:#2b2f37;--chip:#2b2f37}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx)}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:9}
+header .brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px}
+select,button,input[type=text],input[type=number],input[type=date],input[type=tel]{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--tx)}
+button{cursor:pointer;background:var(--chip)}
+button.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+button.ghost{background:transparent}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 0;white-space:nowrap}
+nav button{border-radius:10px 10px 0 0;border-bottom:3px solid transparent}
+nav button.on{background:var(--card);color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
+main{padding:14px 16px 60px;max-width:1180px;margin:0 auto}
+section{display:none}
+section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.grid{display:grid;gap:10px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.small{color:var(--mut);font-size:12.5px}
+h3{margin:2px 0 10px;font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;white-space:nowrap}
+th{position:sticky;top:52px;background:var(--card);cursor:pointer;z-index:2}
+.tw{overflow-x:auto}
+.best{font-weight:700;color:var(--ok)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.d0{background:var(--ok)}.d1{background:#f59e0b}.d2{background:var(--bad)}
+.up{color:var(--bad);font-size:11px}.dn{color:var(--ok);font-size:11px}
+.pcell{cursor:pointer}.uchat{opacity:.55;cursor:pointer;margin-left:3px}
+.fav{cursor:pointer;opacity:.45}.fav.on{opacity:1}
+.banner{background:#fff7ed;border:1px solid #fed7aa;color:#7c2d12;border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14px}
+[data-theme=dark] .banner{background:#3a2413;border-color:#5b3418;color:#fcd9b0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.bar{height:14px;border-radius:7px;background:var(--acc2);min-width:2px}
+input[type=checkbox]{transform:scale(1.25);cursor:pointer}
+.kpi{border-radius:12px;padding:10px 14px;background:var(--chip)}
+.kpi b{font-size:20px;display:block}
+.ok-t{color:var(--ok)}.bad-t{color:var(--bad)}
+@media(max-width:640px){main{padding:10px}header{padding:8px 10px}.brand{font-size:16px}th,td{padding:6px 6px}th{top:0}}
+@media print{header,nav,button,.filters,.banner,footer{display:none!important}body{background:#fff}}
+footer{color:var(--mut);font-size:12.5px;text-align:center;padding:18px}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand">
+    <svg width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#e64a19"/><path d="M22 14h20v14h10L32 50 12 28h10z" fill="#fff"/></svg>
+    СтройСейлс
+  </span>
+  <select id="citySel" onchange="setCity(this.value)"></select>
+  <span style="flex:1"></span>
+  <button class="ghost" onclick="toggleTheme()" title="Тема">🌙</button>
+  <button class="ghost" onclick="shareCity()">⤴ Поделиться</button>
+</header>
+<div id="banner"></div>
+<div id="hint" class="banner" style="display:none">👋 Как это работает: 1) выберите город, 2) внесите цены со сайтов баз (клик по пустой ячейке) или нажмите «Заполнить демо» во вкладке Управление, 3) отмечайте нужные позиции — корзина сама найдёт, где дешевле. <button class="pri" onclick="closeHint()">Понятно</button></div>
+<nav id="tabs">
+  <button data-t="prices" class="on" onclick="setTab('prices')">📋 Цены</button>
+  <button data-t="cart" onclick="setTab('cart')">🛒 Корзина</button>
+  <button data-t="compare" onclick="setTab('compare')">📊 Города</button>
+  <button data-t="history" onclick="setTab('history')">📈 История</button>
+  <button data-t="index" onclick="setTab('index')">🧱 Индекс</button>
+  <button data-t="stores" onclick="setTab('stores')">🏪 Магазины</button>
+  <button data-t="calc" onclick="setTab('calc')">📐 Калькулятор</button>
+  <button data-t="manage" onclick="setTab('manage')">⚙ Управление</button>
+</nav>
+<main>
+
+<section id="sec-prices" class="on">
+  <div class="card filters">
+    <div class="grid" style="grid-template-columns:auto 1fr auto auto">
+      <input id="q" type="text" placeholder="Поиск: цемент, ламинат…" oninput="qSearch()">
+      <select id="catSel" onchange="renderTable()"><option>Все категории</option></select>
+      <select id="distSel" onchange="renderTable()"><option>Все районы</option></select>
+      <button onclick="csv()">⬇ Excel/CSV</button>
+    </div>
+  </div>
+  <div class="card tw"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  <p class="small">Клик по цене — отредактировать · 💬 — цена от пользователя · 🟢 свежая (до 7 дн.) · 🟡 до 30 дн. · 🔴 старше месяца. Цены хранятся в вашем браузере.</p>
+</section>
+
+<section id="sec-cart">
+  <div class="card">
+    <h3>Корзина</h3>
+    <label><input type="checkbox" onchange="mixMode(this.checked)"> режим «микс»: каждый товар — в самом дешёвом магазине</label>
+    <div id="cartStore" style="margin:10px 0"></div>
+    <div id="cartBody"></div>
+  </div>
+</section>
+
+<section id="sec-compare"><div class="card" id="cmpBody"></div></section>
+
+<section id="sec-history">
+  <div class="card">
+    <h3>История цен</h3>
+    <div class="grid" style="grid-template-columns:1fr 1fr">
+      <select id="histItem" onchange="drawChart()"></select>
+      <select id="histStore" onchange="drawChart()"></select>
+    </div>
+    <canvas id="chart" width="1100" height="320" style="width:100%;margin-top:10px"></canvas>
+    <p class="small">Синяя линия — цена в выбранном магазине, оранжевая — минимальная по городу.</p>
+  </div>
+</section>
+
+<section id="sec-index"><div class="card" id="idxBody"></div></section>
+
+<section id="sec-stores">
+  <div class="card"><h3>Магазины города</h3><div id="storesList"></div>
+  <h3>Добавить магазин</h3>
+  <div class="grid" style="grid-template-columns:2fr 1fr 2fr auto">
+    <input id="nsName" type="text" placeholder="Название">
+    <select id="nsDist"></select>
+    <input id="nsAddr" type="text" placeholder="Адрес">
+    <button class="pri" onclick="addStore()">Добавить</button>
+  </div></div>
+  <div class="card"><h3>🔥 Акции баз</h3><div id="promoList"></div></div>
+  <div class="card"><h3>🔧 Мастера и бригады</h3><div id="mastersList"></div>
+  <div class="grid" style="grid-template-columns:2fr 1fr 2fr auto">
+    <input id="nmName" type="text" placeholder="Имя / бригада">
+    <input id="nmPhone" type="tel" placeholder="Телефон">
+    <input id="nmSpec" type="text" placeholder="Специализация">
+    <button class="pri" onclick="addMaster()">Добавить</button>
+  </div></div>
+</section>
+
+<section id="sec-calc"><div class="card" id="calcBody"></div></section>
+
+<section id="sec-manage">
+  <div class="card">
+    <h3>Данные</h3>
+    <div class="tabs">
+      <button class="pri" onclick="fillDemo()">🎲 Заполнить демо-данными</button>
+      <button onclick="clearAll()">🗑 Очистить все данные</button>
+      <button onclick="exportData()">⬇ Экспорт JSON</button>
+      <label style="padding:7px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer">⬆ Импорт<input type="file" accept=".json" style="display:none" onchange="importData(this)"></label>
+    </div>
+  </div>
+  <div class="card"><h3>🏆 Топ-10 запросов (аналитика)</h3><div id="topList" class="small"></div></div>
+  <div class="card"><h3>💾 Резервная копия</h3><p class="small">Раз в пару месяцев выгружайте JSON — он содержит все цены, акции и настройки. Храните копию вне браузера.</p></div>
+</section>
+
+</main>
+<footer>СтройСейлс · цены собирают живые люди · <span id="footCity"></span></footer>
+<script>
+'use strict';
+const CATS=['Все категории','Основные','Смеси','Отделка','Дерево','Кровля','Электрика','Прочее'];
+const ITEMS=[
+['cement','Цемент М500 (50 кг)','Смеси','кг',50,'₽/кг'],
+['sand','Песок карьерный','Основные','м³',null],
+['gravel','Щебень фр. 20–40','Основные','м³',null],
+['brick','Кирпич керамический М150','Основные','шт',null],
+['gasblock','Газоблок D400 600×250×375','Основные','м³',null],
+['plaster','Штукатурка Ротбанд (30 кг)','Смеси','кг',30,'₽/кг'],
+['putty','Шпаклёвка финишная (20 кг)','Смеси','кг',20,'₽/кг'],
+['tileglue','Клей плиточный (25 кг)','Смеси','кг',25,'₽/кг'],
+['level','Наливной пол (25 кг)','Смеси','кг',25,'₽/кг'],
+['gkl','ГКЛ 12,5 мм 2500×1200','Отделка','лист',null],
+['profile','Профиль ПС-75 (3 м)','Отделка','шт',null],
+['insul','Утеплитель минвата 50 мм (уп. 0,3 м³)','Отделка','м³',0.3,'₽/м³'],
+['foam','Пена монтажная професс.','Прочее','шт',null],
+['osb','OSB-3 9 мм 2500×1250','Дерево','лист',3.125,'₽/м²'],
+['plywood','Фанера 18 мм 2440×1220','Дерево','лист',2.97,'₽/м²'],
+['board','Доска обрезная 50×150','Дерево','м³',null],
+['brus','Брус 100×100 (6 м)','Дерево','м³',null],
+['laminate','Ламинат 32 класс','Отделка','м²',null],
+['linoleum','Линолеум бытовой','Отделка','м²',null],
+['tile','Керамогранит 600×600','Отделка','м²',null],
+['wallpaper','Обои флизелиновые (рулон 10 м)','Отделка','рул',null],
+['paint','Краска интерьерная (10 л)','Отделка','л',10,'₽/л'],
+['enamel','Эмаль ПФ-115 (2,4 кг)','Отделка','кг',2.4,'₽/кг'],
+['primer','Грунтовка глубокого проникн. (10 л)','Отделка','л',10,'₽/л'],
+['prof','Профнастил С8','Кровля','м²',null],
+['metaltile','Металлочерепица','Кровля','м²',null],
+['softroof','Битумная черепица','Кровля','м²',null],
+['drain','Водосточная система (метр)','Кровля','м',null],
+['membrane','Пароизоляция (уп. 70 м²)','Кровля','м²',0.116,'₽/м²'],
+['cable','Кабель ВВГнг 3×2,5','Электрика','м',null],
+['socket','Розетка Schuko','Электрика','шт',null],
+['switch','Выключатель одноклав.','Электрика','шт',null],
+['screws','Саморезы 3,5×51 (уп. 1000 шт)','Прочее','шт',1000,'₽/шт'],
+['anchor','Анкер клиновой 10×100','Прочее','шт',null],
+['sewer','Труба канализ. 110 (2 м)','Прочее','м',null],
+['glue','Клей «жидкие гвозди»','Прочее','шт',null]
+];
+const IT={};ITEMS.forEach(r=>IT[r[0]]=r);
+const CITIES=[
+['orel','Орёл',['Заводской','Железнодорожный','Ленинский','Северный']],
+['lipetsk','Липецк',['Октябрьский','Правобережный','Левобережный','Советский']],
+['kursk','Курск',['Железнодорожный','Промышленный','Сеймский','Центральный']],
+['tula','Тула',['Зареченский','Привокзальный','Пролетарский','Центральный','Советский']],
+['bryansk','Брянск',['Бежицкий','Володарский','Советский','Фокинский']],
+['moscow','Москва',['САО','ЮАО','ВАО','ЗАО']]
+];
+const STORES={
+orel:[['b57','База 57','Ленинский','Скульптурная, 2а'],['les','Лесоторговая база','Северный','Городская, 70'],['rusles','Русский лес','Заводской','Цветаева, 1Б'],['metiz','СтройМетиз','Заводской','Васильевская, 144'],['univ','Универсал','Северный','Наугорское шоссе, 40'],['dvor','Строй Двор','Заводской','Карачевское шоссе, 53'],['novost','Новостройка','Железнодорожный','Кромское шоссе, 16'],['start','Строй Старт','Ленинский','Гагарина, 30'],['krepez','Мир крепежа','Железнодорожный','Плякинский пр-д, 3'],['lerua','Леруа Мерлен','Северный','Итальянский б-р, 2']],
+lipetsk:[['dobro','Добрострой','Октябрьский','Косковская, 1'],['stroylandia','Стройландия','Советский','Ушинского, 6'],['otdelka','База Отделка','Правобережный','Депутатская, 15'],['sprof','Строймаркет «СтройПроф»','Левобережный','Звёздная, 21']],
+kursk:[['sr1','Стройресурс (Дружбы)','Сеймский','пр. Дружбы, 9'],['sr2','Стройресурс (Косухина)','Промышленный','ул. Косухина, 37'],['grad','Стройград','Центральный','ул. Ильича, 3'],['leruaks','Леруа Мерлен','Промышленный','Ольшанский пр-д, 1']],
+tula:[['les1','Лесоторговая база №1','Пролетарский','ул. Пржевальского, 3'],['perek','Стройпарк','Привокзальный','ул. Пролетарская, 24'],['mega','Мегастрой','Центральный','ул. Советская, 3'],['leruatl','Леруа Мерлен','Советский','Одоевское шоссе, 105']],
+bryansk:[],
+moscow:[['petr','Петрович','ЮАО','Причальный пр-д, 2'],['maxidom','Максидом','ВАО','Ш. Энтузиастов, 12'],['leruams','Леруа Мерлен','САО','Ходынский б-р, 4']]
+};
+const DEMO={cement:450,sand:900,gravel:1400,brick:22,gasblock:5200,plaster:480,putty:520,tileglue:380,level:420,gkl:420,profile:210,insul:950,foam:480,osb:950,plywood:1900,board:15500,brus:16000,laminate:950,linoleum:650,tile:1150,wallpaper:950,paint:2400,enamel:380,primer:1400,prof:560,metaltile:720,softroof:1250,drain:480,membrane:1800,cable:95,socket:190,switch:150,screws:950,anchor:28,sewer:320,glue:320};
+const CMULT={orel:1,lipetsk:.95,kursk:.97,tula:1.03,bryansk:1,moscow:1.5};
+const CALCS=[
+{id:'laminate',t:'Ламинат',f:[['Площадь, м²','area']],c:v=>[{it:'laminate',q:Math.ceil(v.area*1.08),u:'м²'}]},
+{id:'screed',t:'Стяжка пола',f:[['Площадь, м²','area'],['Толщина, см','th',5]],c:v=>{const vol=v.area*v.th/100;return[{it:'sand',q:Math.ceil(vol),u:'м³'},{it:'cement',q:Math.ceil(vol*300/50),u:'уп.'}]}},
+{id:'plaster',t:'Штукатурка стен',f:[['Площадь, м²','area'],['Слой, мм','th',10]],c:v=>[{it:'plaster',q:Math.ceil(v.area*v.th/100/30),u:'уп.'}]},
+{id:'putty',t:'Шпаклёвка',f:[['Площадь, м²','area']],c:v=>[{it:'putty',q:Math.ceil(v.area*1.2/20),u:'уп.'}]},
+{id:'brick',t:'Кладка кирпича',f:[['Площадь стены, м²','area'],['Толщина (0,5/1/1,5/2 кирпича)','th',1]],c:v=>{const n=v.area*51*v.th;return[{it:'brick',q:Math.ceil(n),u:'шт'},{it:'cement',q:Math.ceil(v.area*v.th*25/50),u:'уп.'}]}},
+{id:'gkl',t:'Перегородка из ГКЛ',f:[['Площадь, м²','area']],c:v=>[{it:'gkl',q:Math.ceil(v.area*2.16/2.94),u:'лист'},{it:'profile',q:Math.ceil(v.area*3.5),u:'шт'},{it:'screws',q:1,u:'уп.'}]},
+{id:'insul',t:'Утепление',f:[['Площадь, м²','area'],['Толщина, мм','th',50]],c:v=>[{it:'insul',q:Math.ceil(v.area*v.th/1000/0.3),u:'уп.'}]},
+{id:'paint',t:'Покраска',f:[['Площадь, м²','area'],['Слоёв','n',2]],c:v=>[{it:'paint',q:Math.ceil(v.area*v.n/70),u:'ведро 10 л'}]},
+{id:'tile',t:'Плитка',f:[['Площадь, м²','area']],c:v=>[{it:'tile',q:Math.ceil(v.area*1.1),u:'м²'},{it:'tileglue',q:Math.ceil(v.area*5/25),u:'уп.'}]}
+];
+let DATA={prices:{},extra:{},promo:{},buy:{},qty:{},del:{},favs:[],clicks:{},theme:'light',seenHint:false,curCity:'orel',cartStore:null,mix:false};
+try{const s=localStorage.getItem('sc1');if(s)DATA=Object.assign(DATA,JSON.parse(s))}catch(e){}
+function save(){try{localStorage.setItem('sc1',JSON.stringify(DATA))}catch(e){}}
+let cur=DATA.curCity,sortK='name',sortD=1,qStr='',debT=null;
+const $=s=>document.querySelector(s);
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function fmt(n){return Math.round(n).toLocaleString('ru-RU')}
+function today(){return new Date().toISOString().slice(0,10)}
+function daysAgo(d){return (Date.now()-new Date(d).getTime())/864e5}
+function cityDist(c){for(const x of CITIES)if(x[0]===c)return x[2];return[]}
+function cityName(c){for(const x of CITIES)if(x[0]===c)return x[1];return c}
+function getStores(c){return (STORES[c]||[]).concat(DATA.extra[c]||[])}
+function getP(c,s,i){return (DATA.prices[c]&&DATA.prices[c][s]&&DATA.prices[c][s][i])||null}
+function latest(a){return a&&a.length?a[a.length-1]:null}
+function prevOf(a){return a&&a.length>1?a[a.length-2]:null}
+function bestOf(it){let b=null;for(const s of getStores(cur)){const e=latest(getP(cur,s[0],it));if(e&&(!b||e.p<b.p))b=e}return b}
+function bestStore(it){let bs=null,bp=1/0;for(const s of getStores(cur)){const e=latest(getP(cur,s[0],it));if(e&&e.p<bp){bp=e.p;bs=s}}return bs}
+function unitP(it,p){const r=IT[it];if(!r||!r[4])return '';return (p/r[4]).toFixed(2)+' '+esc(r[5]||('₽/'+r[3]))}
+function setCity(c){cur=c;DATA.curCity=c;save();renderAll()}
+function setTab(t){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id==='sec-'+t));if(t==='history')drawChart();if(t==='manage')renderTop();if(t==='index')renderIndex();if(t==='calc')renderCalc()}
+function toggleTheme(){DATA.theme=DATA.theme==='dark'?'light':'dark';applyTheme();save()}
+function applyTheme(){document.documentElement.dataset.theme=DATA.theme;$('header button[title=Тема]').textContent=DATA.theme==='dark'?'☀️':'🌙'}
+function closeHint(){DATA.seenHint=true;save();$('hint').style.display='none'}
+function qSearch(){clearTimeout(debT);debT=setTimeout(()=>{qStr=($('q').value||'').toLowerCase();renderTable()},150)}
+function clickItem(i){DATA.clicks[i]=(DATA.clicks[i]||0)+1;save()}
+function toggleFav(i){const k=DATA.favs.indexOf(i);if(k<0)DATA.favs.push(i);else DATA.favs.splice(k,1);save();renderTable()}
+function toggleBuy(i){if(DATA.buy[i])delete DATA.buy[i];else DATA.buy[i]=true;save();renderTable();renderCart()}
+function buyAll(v){ITEMS.forEach(it=>{if(v)DATA.buy[it[0]]=true;else delete DATA.buy[it[0]]});save();renderTable();renderCart()}
+function delVal(){const e=$('delIn');const v=e&&e.value!==undefined?+e.value:0;return isFinite(v)?v:0}
+function mixMode(v){DATA.mix=v;save();renderCart()}
+function editPrice(st,it){const e=latest(getP(cur,st,it));const v=prompt('Новая цена, ₽ (в магазине: '+storeName(st)+', позиция: '+IT[it][1]+')',e?e.p:'');if(v===null)return;const p=parseFloat(v.replace(',','.'));if(!p||p<=0)return alert('Введите число больше нуля');push(cur,st,it,{p:Math.round(p*100)/100,d:today()});save();renderAll()}
+function addUserPrice(st,it){const v=prompt('Цена с ценника, ₽ (вы гость — запись будет помечена как от пользователя)');if(v===null)return;const p=parseFloat(v.replace(',','.'));if(!p||p<=0)return alert('Введите число больше нуля');push(cur,st,it,{p:Math.round(p*100)/100,d:today(),u:1});save();renderAll()}
+function push(c,s,it,e){if(!DATA.prices[c])DATA.prices[c]={};if(!DATA.prices[c][s])DATA.prices[c][s]={};if(!DATA.prices[c][s][it])DATA.prices[c][s][it]=[];DATA.prices[c][s][it].push(e)}
+function storeName(id){for(const s of getStores(cur))if(s[0]===id)return s[1];return id}
+function filterStores(){const ds=$('distSel').value;let st=getStores(cur);if(ds&&ds!=='Все районы')st=st.filter(s=>s[2]===ds);return st}
+function renderCitySel(){$('citySel').innerHTML=CITIES.map(c=>'<option value="'+c[0]+'"'+(c[0]===cur?' selected':'')+'>'+c[1]+'</option>').join('');$('footCity').textContent=cityName(cur)}
+function visibleItems(){return ITEMS.filter(r=>(!qStr||r[1].toLowerCase().includes(qStr))&&($('catSel').value==='Все категории'||r[2]===$('catSel').value)).slice().sort((a,b)=>{if(sortK==='name')return sortD*a[1].localeCompare(b[1]);if(sortK==='best'){const x=bestOf(a[0]),y=bestOf(b[0]);return sortD*((x?x.p:1e9)-(y?y.p:1e9))}if(sortK==='st'){const s=sortD>0?'x':'y';void s;const x=latest(getP(cur,sortStore,a[0])),y=latest(getP(cur,sortStore,b[0]));return sortD*((x?x.p:1e9)-(y?y.p:1e9))}return 0})}
+let sortStore=null;
+function renderTable(){const st=filterStores();let h='<tr><th title="Отметить всё"><input type="checkbox" onchange="buyAll(this.checked)"></th><th onclick="sortTable(0)">Позиция</th><th onclick="sortTable(1)">Лучшая</th><th>за ед.</th>'+st.map((s,i)=>'<th onclick="sortTable(2,'+i+')" title="'+esc(s[3])+'">'+esc(s[1])+'</th>').join('')+'</tr>';
+$('tbl').querySelector('thead').innerHTML=h;
+let rows=visibleItems().map(r=>{const it=r[0],b=bestOf(it),bs=bestStore(it);
+let c='<tr><td><input type="checkbox" '+(DATA.buy[it]?'checked':'')+' onchange="toggleBuy(\''+it+'\')"></td>';
+c+='<td style="white-space:normal"><span class="fav'+(DATA.favs.indexOf(it)>=0?' on':'')+'" onclick="toggleFav(\''+it+'\')">★</span> <a href="#" onclick="clickItem(\''+it+'\');return true" style="color:inherit">'+esc(r[1])+'</a><br><span class="small">'+r[2]+' · '+r[3]+' <a class="small" target="_blank" rel="noopener" href="https://www.ozon.ru/search/?text='+encodeURIComponent(r[1])+'">Ozon</a> · <a class="small" target="_blank" rel="noopener" href="https://www.wildberries.ru/search?query='+encodeURIComponent(r[1])+'">WB</a> · <a class="small" target="_blank" rel="noopener" href="https://market.yandex.ru/search?text='+encodeURIComponent(r[1])+'">Маркет</a></span></td>';
+c+='<td class="best">'+(b?fmt(b.p)+' ₽':'—')+'</td><td class="small">'+(b?unitP(it,b.p):'')+'</td>';
+st.forEach(s=>{const e=latest(getP(cur,s[0],it));
+if(!e){c+='<td class="pcell" onclick="editPrice(\''+s[0]+'\',\''+it+'\')" style="color:var(--mut)">—<span class="small"> ✎</span></td>';}
+else{const pr=prevOf(getP(cur,s[0],it));let arr='';if(pr&&e.p&&pr.p&&Math.abs(e.p-pr.p)/pr.p>0.005){const pc=Math.round((e.p-pr.p)/pr.p*100);arr=pc>0?'<br><span class="up">▲'+pc+'%</span>':'<br><span class="dn">▼'+Math.abs(pc)+'%</span>'}
+const age=daysAgo(e.d);const dc=age<=7?'d0':age<=30?'d1':'d2';
+c+='<td class="pcell" onclick="editPrice(\''+s[0]+'\',\''+it+'\')"><span class="dot '+dc+'"></span>'+fmt(e.p)+(e.u?'<span class="small">🔵</span>':'')+' ₽'+arr+'<br><span class="small">'+(e.d.slice(8,10)+'.'+e.d.slice(5,7))+'</span> <span class="uchat" title="Сообщить цену" onclick="event.stopPropagation();addUserPrice(\''+s[0]+'\',\''+it+'\')">💬</span></td>'}});
+return c+'</tr>'}).join('');
+$('tbl').querySelector('tbody').innerHTML=rows||'<tr><td colspan="4" class="small">Ничего не найдено</td></tr>';
+bannerStale()}
+function sortTable(k,si){if(k===2){sortStore=(filterStores()[si]||{})[0];sortK=si===sortPrev&&sortK==='st'?((sortD=sortD*-1),'st'):(sortD=1,'st');sortPrev=si}else if(sortK===k&&k===0){sortD*=-1}else{sortK=k==='x'?'name':'name';sortK='name';sortD=k===1?-1:1;sortPrev=-1}renderTable()}
+let sortPrev=-1;
+function bannerStale(){let worst=null;for(const s of getStores(cur))for(const r of ITEMS){const e=latest(getP(cur,s[0],r[0]));if(e&&(!worst||e.d<worst.d))worst=e}
+$('banner').innerHTML=worst?((daysAgo(worst.d)>14)?'<div class="banner">⏰ Самая старая цена в «'+cityName(cur)+'» — '+Math.round(daysAgo(worst.d))+' дн. назад. Пора перепроверить прайсы!</div>':''):((getStores(cur).length? '<div class="banner">📋 В «'+cityName(cur)+'» ещё нет цен. Внесите их кликом по ячейке или нажмите «Заполнить демо» во вкладке «Управление».</div>':'<div class="banner">🏪 В «'+cityName(cur)+'» пока нет магазинов. Добавьте их во вкладке «Магазины».</div>'))}
+function renderCart(){const st=filterStores();if(!DATA.cartStore||st.indexOf(st.find(s=>s[0]===DATA.cartStore))<0)DATA.cartStore=st.length?st[0][0]:null;
+$('cartStore').innerHTML=st.length?'Магазин: <select onchange="DATA.cartStore=this.value;save();renderCart()">'+st.map(s=>'<option value="'+s[0]+'"'+(s[0]===DATA.cartStore?' selected':'')+'>'+esc(s[1])+'</option>').join('')+'</select> · доставка, ₽: <input type="number" id="delIn" style="width:90px" value="'+(DATA.del[cur]&&DATA.del[cur][DATA.cartStore]||0)+'" onchange="DATA.del[cur]=DATA.del[cur]||{};DATA.del[cur][DATA.cartStore]=+this.value;save();renderCart()">':'<p class="small">Добавьте магазины во вкладке «Магазины».</p>';
+const sel=ITEMS.filter(r=>DATA.buy[r[0]]);if(!sel.length){$('cartBody').innerHTML='<p class="small">Отметьте галочками нужные позиции в таблице цен (или соберите список в Калькуляторе) — здесь появится сравнение.</p>';return}
+const q=i=>DATA.qty[i]||1;
+function totalIn(storeId){let t=0,miss=0;for(const r of sel){const e=latest(getP(cur,storeId,r[0]));if(e)t+=e.p*q(r[0]);else miss++}return[t,miss]}
+let rows='',sum=0,miss=0;
+if(DATA.mix){for(const r of sel){const bs=bestStore(r[0]),e=bs?latest(getP(cur,bs,r[0])):null;if(e){sum+=e.p*q(r[0]);rows+='<tr><td>'+esc(r[1])+'</td><td>'+q(r[0])+' '+r[3]+'</td><td class="best">'+esc(storeName(bs))+'</td><td>'+fmt(e.p*q(r[0]))+' ₽</td></tr>'}else{miss++;rows+='<tr><td>'+esc(r[1])+'</td><td colspan="3" class="small">нет цен</td></tr>'}}$('cartBody').innerHTML='<table><tr><th>Позиция</th><th>Кол-во</th><th>Магазин</th><th>Сумма</th></tr>'+rows+'</table><div class="grid g3" style="margin-top:12px"><div class="kpi">🧾 Итого (микс)<b>'+fmt(sum+ +($('delIn')?$('delIn').value:0))+' ₽</b></div><div class="kpi small">Каждый товар — в дешёвом магазине. Доставка может лечь на несколько точек.</div></div>';return}
+if(!DATA.cartStore){$('cartBody').innerHTML='<p class="small">Нет магазинов.</p>';return}
+[sum,miss]=totalIn(DATA.cartStore);
+let bestT=1/0,worstT=0,bestS=null,worstS=null;
+for(const s of st){const[t,m]=totalIn(s[0]);if(t>worstT){worstT=t;worstS=s[1]}if(t<bestT){bestT=t;bestS=s[1]}}
+const del=delVal();
+rows=sel.map(r=>{const e=latest(getP(cur,DATA.cartStore,r[0]));return '<tr><td>'+esc(r[1])+'</td><td>'+q(r[0])+' '+r[3]+'</td><td>'+(e?fmt(e.p)+' ₽':'<span class="small">нет</span>')+'</td><td>'+(e?fmt(e.p*q(r[0]))+' ₽':'—')+'</td></tr>'}).join('');
+$('cartBody').innerHTML=(miss?'<div class="banner">⚠ В этом магазине нет цен на '+miss+' поз. из '+sel.length+' — сравнение неполное</div>':'')+'<table><tr><th>Позиция</th><th>Кол-во</th><th>Цена</th><th>Сумма</th></tr>'+rows+'</table><div class="grid g3" style="margin-top:12px"><div class="kpi">🧾 Итого с доставкой<b>'+fmt(sum+del)+' ₽</b></div><div class="kpi ok-t">💡 Дешевле всего — '+esc(bestS||'—')+'<b>'+fmt(bestT)+' ₽</b></div><div class="kpi bad-t">💸 Дороже всего — '+esc(worstS||'—')+'<b>'+fmt(worstT)+' ₽</b></div></div>'+(worstT>bestT&&worstT<1/0?'<p class="small">Переплата за невнимательность: <b class="bad-t">'+fmt(worstT-bestT)+' ₽</b></p>':'')}
+function renderCompare(){const BASKET=ITEMS.slice(0,12).map(r=>r[0]);const res=[];
+for(const[c,]of CITIES){let t=0,n=0;for(const it of BASKET){let bp=1/0;for(const s of getStores(c)){const e=latest(getP(c,s[0],it));if(e)bp=Math.min(bp,e.p)}if(bp<1/0){t+=bp;n++}}res.push([c,t,n])}
+const ok=res.filter(r=>r[1]>0);if(!ok.length){$('cmpBody').innerHTML='<p class="small">Пока нет данных ни в одном городе. Заполните демо во вкладке «Управление».</p>';return}
+const lead=Math.min.apply(null,ok.map(r=>r[1]));
+$('cmpBody').innerHTML='<h3>Одинаковая корзина из 12 позиций — по городам</h3><table><tr><th>Город</th><th>Корзина</th><th>Полнота</th><th></th></tr>'+ok.sort((a,b)=>a[1]-b[1]).map(r=>'<tr><td>'+cityName(r[0])+'</td><td><b>'+fmt(r[1])+' ₽</b></td><td class="small">'+r[2]+'/12 поз.</td><td><div class="bar" style="width:'+Math.round(100+700*r[1]/lead)+'px"></div>'+(r[1]>lead?'<span class="bad-t small"> +'+fmt(r[1]-lead)+' ₽ к лидеру</span>':'<span class="ok-t small"> лидер</span>')+'</td></tr>').join('')+'</table><p class="small">Сравнение честное только по позициям, которые есть во всех городах.</p>'}
+function drawChart(){const ci=$('histItem').value,si=$('histStore').value;const cv=$('chart'),ctx=cv.getContext('2d');ctx.clearRect(0,0,cv.width,cv.height);
+const dk=getComputedStyle(document.documentElement).getPropertyValue('--tx')||'#222';const dl=getComputedStyle(document.documentElement).getPropertyValue('--line')||'#ccc';
+const A=(getP(cur,si,ci)||[]).slice().sort((a,b)=>a.d<b.d?-1:1);let B=[];for(const s of getStores(cur)){const a=(getP(cur,s[0],ci)||[]).slice().sort((a,b)=>a.d<b.d?-1:1);if(a.length)B.push(a)}
+if(!A.length&&!B.length){ctx.fillStyle=dk;ctx.font='16px sans-serif';ctx.fillText('Нет данных: внесите цены и история появится сама',20,40);return}
+const pts=[];if(A.length)pts.push(A);pts.push.apply(pts,B);
+let mn=1e9,mx=0,x0=1e15,x1=0;pts.forEach(a=>a.forEach(e=>{mn=Math.min(mn,e.p);mx=Math.max(mx,e.p);x0=Math.min(x0,+new Date(e.d));x1=Math.max(x1,+new Date(e.d))}));
+mn=mn*0.95;mx=mx*1.05;x1=x0===x1?x0+864e5:x1;
+const X=t=>30+(t-x0)/(x1-x0)*(cv.width-60),Y=p=>cv.height-30-(p-mn)/(mx-mn||1)*(cv.height-60);
+ctx.strokeStyle=dl;ctx.beginPath();ctx.moveTo(30,20);ctx.lineTo(30,cv.height-30);ctx.lineTo(cv.width-10,cv.height-30);ctx.stroke();
+ctx.fillStyle=dk;ctx.font='12px sans-serif';ctx.fillText(fmt(mx)+' ₽',34,20);ctx.fillText(fmt(mn)+' ₽',34,cv.height-36);
+ctx.strokeStyle='#e64a19';ctx.lineWidth=2;pts.forEach((a,idx)=>{ctx.beginPath();a.forEach((e,i)=>{const x=X(+new Date(e.d)),y=Y(e.p);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();if(idx===0){ctx.fillStyle='#e64a19';a.forEach(e=>{ctx.beginPath();ctx.arc(X(+new Date(e.d)),Y(e.p),4,0,7);ctx.fill()})}})}
+function renderStores(){const st=getStores(cur);const dists=cityDist(cur);
+$('nsDist').innerHTML=dists.map(d=>'<option>'+d+'</option>').join('')||'<option>—</option>';
+$('storesList').innerHTML=st.length?'<table><tr><th>Магазин</th><th>Район</th><th>Адрес</th><th></th></tr>'+st.map(s=>'<tr><td><b>'+esc(s[1])+'</b></td><td>'+esc(s[2])+'</td><td>'+esc(s[3])+'</td><td><a target="_blank" rel="noopener" href="https://yandex.ru/maps/?text='+encodeURIComponent(cityName(cur)+', '+s[3])+'">🗺 на карте</a></td></tr>').join('')+'</table>':'<p class="small">Магазинов пока нет — добавьте первый ниже.</p>';
+const pr=DATA.promo[cur]||{};
+$('promoList').innerHTML=st.length?st.map(s=>{const p=pr[s[0]]||{};return '<div class="grid" style="grid-template-columns:1fr auto;align-items:center;margin-bottom:8px"><span><b>'+esc(s[1])+'</b> · <input type="text" id="pm_'+s[0]+'" placeholder="Акция: −10% на гипсокартон" value="'+esc(p.t||'')+'" style="width:60%"> · до <input type="date" id="pu_'+s[0]+'" value="'+(p.until||'')+'"></span><button onclick="savePromo(\''+s[0]+'\')">💾</button></div>'}).join(''):'<p class="small">—</p>';
+$('mastersList').innerHTML=(DATA.masters||[]).length?'<table><tr><th>Кто</th><th>Специализация</th><th>Телефон</th><th></th></tr>'+(DATA.masters||[]).map((m,i)=>'<tr><td>'+esc(m.n)+'</td><td>'+esc(m.s)+'</td><td><a href="tel:'+m.p.replace(/[^+\d]/g,'')+'">'+esc(m.p)+'</a></td><td><button onclick="delMaster('+i+')">✕</button></td></tr>').join('')+'</table>':'<p class="small">Мастеров пока нет. Позвоните знакомым бригадам — им это бесплатно.</p>'}
+function savePromo(sid){DATA.promo[cur]=DATA.promo[cur]||{};DATA.promo[cur][sid]={t:$('pm_'+sid).value,until:$('pu_'+sid).value};save();alert('Сохранено ✓')}
+function addStore(){const n=$('nsName').value.trim();if(!n)return alert('Введите название');DATA.extra[cur]=DATA.extra[cur]||[];DATA.extra[cur].push(['x'+Date.now(),n,$('nsDist').value||'—',$('nsAddr').value.trim()]);save();$('nsName').value='';$('nsAddr').value='';renderAll()}
+function addMaster(){const n=$('nmName').value.trim(),p=$('nmPhone').value.trim(),s=$('nmSpec').value.trim();if(!n||!p)return alert('Нужны имя и телефон');DATA.masters=DATA.masters||[];DATA.masters.push({n:n,p:p,s:s});save();renderStores()}
+function delMaster(i){DATA.masters.splice(i,1);save();renderStores()}
+function renderCalc(){$('calcBody').innerHTML='<h3>Расход материалов</h3>'+'<p class="small">Расчёт по нормам расхода, с запасом. Кнопка «→ в корзину» отправит список в сравнение цен.</p>'+CALCS.map(c=>'<div class="card" style="margin:8px 0"><b>'+c.t+'</b><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:8px 0">'+c.f.map((f,fi)=>'<label class="small">'+f[0]+'<br><input type="number" id="cf_'+c.id+'_'+fi+'" value="'+(f[2]||'')+'"></label>').join('')+'<span><br><button class="pri" onclick="calcGo(\''+c.id+'\')">→ в корзину</button> <button onclick="calcRun(\''+c.id+'\',true)">Рассчитать</button></span></div><div id="cr_'+c.id+'" class="small"></div></div>').join('')}
+function calcRun(id,show){const c=CALCS.find(x=>x.id===id);const v={};c.f.forEach((f,fi)=>{v[f[1]]=parseFloat(($('cf_'+id+'_'+fi)||{}).value)||f[2]||0});const r=c.c(v);
+if(show)$('cr_'+id).innerHTML=r.map(x=>x.it+': <b>'+x.q+' '+x.u+'</b> ('+IT[x.it][1]+')').join(' · ');
+return r}
+function calcGo(id){const r=calcRun(id,false);r.forEach(x=>{DATA.buy[x.it]=true;DATA.qty[x.it]=(DATA.qty[x.it]||0)+x.q});save();setTab('cart');renderTable()}
+function renderTop(){const t=Object.entries(DATA.clicks).sort((a,b)=>b[1]-a[1]).slice(0,10);$('topList').innerHTML=t.length?t.map((x,i)=>(i+1)+'. '+IT[x[0]][1]+' — '+x[1]+' просмотров').join('<br>'):'Пока нет просмотров. Они появятся, когда сайт увидят люди.'}
+function fillDemo(){if(!confirm('Заполнить демо-ценами? Реальные данные этого города будут перезаписаны.'))return;DATA.prices[cur]={};const st=getStores(cur);const mult=CMULT[cur]||1;
+st.forEach((s,si)=>{for(const r of ITEMS){const it=r[0];const h=Math.sin(si*7+it.length*13)*0.07;const p=DEMO[it]*(1+h)*mult;const n=1+Math.floor(Math.abs(Math.sin(si*3+it.length))*4);
+const arr=[];for(let k=n;k>0;k--){const dt=new Date(Date.now()-k*7*864e5);arr.push({p:Math.round(p*(0.94+k*0.03)),d:dt.toISOString().slice(0,10)})}
+DATA.prices[cur][s[0]]=DATA.prices[cur][s[0]]||{};DATA.prices[cur][s[0]][it]=arr}});
+DATA.buy={cement:1,laminate:1,insul:1};DATA.qty={cement:20,laminate:32,insul:4};save();renderAll()}
+function clearAll(){if(!confirm('Удалить ВСЕ данные? Сначала сделайте экспорт!'))return;DATA={prices:{},extra:{},promo:{},buy:{},qty:{},del:{},favs:[],clicks:{},theme:DATA.theme,seenHint:true,curCity:cur,cartStore:null,mix:false};save();renderAll()}
+function exportData(){const b=new Blob([JSON.stringify(DATA)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='stroysails_'+today()+'.json';a.click()}
+function importData(inp){const f=inp.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{DATA=Object.assign(DATA,JSON.parse(rd.result));cur=DATA.curCity||cur;save();renderAll();alert('Загружено ✓')}catch(e){alert('Файл не читается')}};rd.readAsText(f)}
+function csv(){let rows=[['Позиция','Категория','Ед.']].concat(filterStores().map(s=>[s[1],'','']));rows=[['Позиция','Категория','Лучшая цена'].concat(filterStores().map(s=>s[1]))];
+visibleItems().forEach(r=>{const b=bestOf(r[0]);rows.push([r[1],r[2],b?b.p:''].concat(filterStores().map(s=>{const e=latest(getP(cur,s[0],r[0]));return e?e.p:''})))});
+const csvTxt=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(';')).join('\n');
+const b=new Blob(['\ufeff'+csvTxt],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='stroysails_'+cityName(cur)+'_'+today()+'.csv';a.click()}
+function shareCity(){const sel=visibleItems().slice(0,8).map(r=>{const b=bestOf(r[0]);return b?r[1]+' — от '+fmt(b.p)+' ₽ ('+esc(storeName(bestStore(r[0])))+')':null}).filter(Boolean);
+if(!sel.length)return alert('Сначала внесите цены');
+const txt='СтройСейлс · '+cityName(cur)+':\n'+sel.join('\n')+'\nГде дешевле стройматериалы в '+cityName(cur)+'?';
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>alert('Текст сравнения скопирован — вставьте в чат или паблик ✓'),()=>prompt('Скопируйте вручную:',txt));else prompt('Скопируйте вручную:',txt)}
+
+function renderIndex(){const st=getStores(cur);const out=[];let ups=0,dns=0;const pcts=[];
+for(const r of ITEMS){let all=[];for(const s of st)all=all.concat(getP(cur,s[0],r[0])||[]);all.sort((x,y)=>x.d<y.d?-1:1);
+if(all.length<2)continue;const last=all[all.length-1];let old=null;
+for(const e of all){const ag=daysAgo(e.d);if(ag>=25&&ag<=45&&(!old||Math.abs(ag-35)<Math.abs(daysAgo(old.d)-35)))old=e}
+if(!old||old.p<=0)continue;const pc=(last.p-old.p)/old.p*100;pcts.push(pc);if(pc>0)ups++;else if(pc<0)dns++;
+out.push([r[1],pc,old.p,last.p])}
+if(!pcts.length){$('idxBody').innerHTML='<p class="small">Нужна история хотя бы за месяц: сейчас данных для сравнения «сегодня vs 25–45 дней назад» мало. Демо-данные уже разбросаны по датам — посмотрите, как выглядит дайджест.</p>';return}
+const avg=pcts.reduce((s,x)=>s+x,0)/pcts.length;out.sort((a,b)=>b[1]-a[1]);
+$('idxBody').innerHTML='<h3>🧱 Индекс стройки: '+cityName(cur)+'</h3><div class="grid g3"><div class="kpi">Среднее изменение за ~35 дней<b class="'+(avg>=0?'bad-t':'ok-t')+'">'+(avg>=0?'+':'')+avg.toFixed(1)+'%</b></div><div class="kpi">Подорожало позиций<b class="bad-t">'+ups+'</b></div><div class="kpi">Подешевело позиций<b class="ok-t">'+dns+'</b></div></div><h3>Топ-5 подорожаний</h3><table><tr><th>Позиция</th><th>Было</th><th>Стало</th><th>Δ</th></tr>'+out.slice(0,5).map(x=>'<tr><td>'+x[0]+'</td><td>'+fmt(x[2])+' ₽</td><td>'+fmt(x[3])+' ₽</td><td class="bad-t">+'+x[1].toFixed(1)+'%</td></tr>').join('')+'</table><h3>Топ-5 удешевлений</h3><table><tr><th>Позиция</th><th>Было</th><th>Стало</th><th>Δ</th></tr>'+out.slice(-5).reverse().map(x=>'<tr><td>'+x[0]+'</td><td>'+fmt(x[2])+' ₽</td><td>'+fmt(x[3])+' ₽</td><td class="ok-t">'+x[1].toFixed(1)+'%</td></tr>').join('')+'</table><p class="small">Раз в месяц копируйте этот дайджест в городские паблики — это бесплатный трафик.</p>'}
+function renderAll(){renderCitySel();if(!$('catSel').options.length)$('catSel').innerHTML=CATS.map(c=>'<option>'+c+'</option>').join('');
+if(!$('distSel').options.length)$('distSel').innerHTML='<option>Все районы</option>'+cityDist(cur).map(d=>'<option>'+d+'</option>').join('');
+renderTable();renderCart();renderCompare();renderStores();drawChart();
+$('histItem').innerHTML=ITEMS.map(r=>'<option value="'+r[0]+'">'+esc(r[1])+'</option>').join('');
+$('histStore').innerHTML=filterStores().map(s=>'<option value="'+s[0]+'">'+esc(s[1])+'</option>').join('');
+renderIndex();applyTheme();if(!DATA.seenHint)$('hint').style.display='block'}
+renderAll();
+</script>
+</body>
+</html>
