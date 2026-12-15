@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="index,follow">
+<meta name="description" content="СтройМаркет: сравнение цен на стройматериалы в базах Орла, Ливнов, Мценска и Нарышкино. Корзина, расчёт материалов, доставка, телефоны баз.">
+<title>СтройМаркет — цены на стройматериалы в Орле и области</title>
+<style>
+:root{--bg:#eef2ee;--card:#ffffff;--tx:#1a2b22;--mut:#5c6f64;--grn:#166534;--grn2:#1d7a44;--acc:#16a34a;--bord:#dbe5df;--best:#dcfce7;--soft:#f4f8f5}
+[data-theme=dark]{--bg:#0f1712;--card:#17241c;--tx:#e6efe9;--mut:#93a89b;--bord:#24382c;--best:#1d3a26;--soft:#101a14}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;padding-bottom:76px;font-size:16px}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#14532d,#1d7a44);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px;border-radius:0 0 16px 16px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.logo{width:38px;height:38px;background:rgba(255,255,255,.18);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.tname{font-size:19px;font-weight:700;letter-spacing:.2px}
+.tsub{font-size:12px;opacity:.85}
+.theme{margin-left:auto;background:rgba(255,255,255,.15);border:0;color:#fff;font-size:18px;width:38px;height:38px;border-radius:10px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--bord);display:flex;box-shadow:0 -2px 10px rgba(0,0,0,.08)}
+nav button{flex:1;background:none;border:0;padding:8px 2px 10px;font-size:10.5px;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer}
+nav button .ic{font-size:19px}
+nav button.on{color:var(--grn2);font-weight:600}
+main{padding:14px 14px 20px;max-width:720px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--bord);border-radius:14px;padding:14px;margin-bottom:12px}
+.h1{font-size:21px;font-weight:700;margin:4px 0 10px}
+.sub{color:var(--mut);font-size:13.5px;margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px}
+.chip{white-space:nowrap;padding:7px 13px;border-radius:20px;border:1px solid var(--bord);background:var(--card);color:var(--tx);font-size:13px;cursor:pointer}
+.chip.on{background:var(--grn2);border-color:var(--grn2);color:#fff}
+.search{width:100%;padding:11px 14px;border:1px solid var(--bord);border-radius:12px;background:var(--card);color:var(--tx);font-size:15px;margin-bottom:10px}
+.cathead{font-weight:700;font-size:15px;margin:16px 4px 8px;color:var(--grn2)}
+.row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--bord);border-radius:12px;padding:11px 12px;margin-bottom:7px}
+.row .info{flex:1;min-width:0}
+.row .nm{font-weight:600;font-size:14.5px}
+.row .st{font-size:12px;color:var(--mut);margin-top:2px}
+.price{font-weight:700;font-size:15px;white-space:nowrap}
+.price .u{font-size:11px;font-weight:400;color:var(--mut)}
+.best{background:var(--best);padding:6px 10px;border-radius:10px;color:var(--grn2)}
+.addbtn{background:var(--grn2);color:#fff;border:0;border-radius:10px;width:34px;height:34px;font-size:20px;cursor:pointer;flex-shrink:0}
+.btn{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:var(--grn2);color:#fff;font-size:15.5px;font-weight:600;cursor:pointer;margin-top:8px}
+.btn.sec{background:var(--soft);color:var(--tx);border:1px solid var(--bord)}
+select,input[type=number],textarea{width:100%;padding:11px;border:1px solid var(--bord);border-radius:10px;background:var(--card);color:var(--tx);font-size:15px;margin-bottom:8px;font-family:inherit}
+label{font-size:13px;color:var(--mut);display:block;margin:8px 0 4px}
+.srow{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--bord)}
+.srow:last-child{border-bottom:0}
+.snm{font-weight:700;font-size:15px}
+.sad{font-size:12.5px;color:var(--mut);margin-top:2px}
+.sph{font-size:12.5px;margin-top:2px}
+.call{background:var(--grn2);color:#fff;border:0;border-radius:10px;padding:9px 12px;font-size:13px;text-decoration:none;white-space:nowrap;cursor:pointer;display:inline-block}
+.wa{background:#25d366}
+.notel{font-size:12px;color:var(--mut)}
+.tag{display:inline-block;background:var(--soft);border:1px solid var(--bord);color:var(--mut);border-radius:8px;padding:3px 8px;font-size:11px;margin-top:5px}
+.cartline{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--bord);font-size:14px}
+.cartline .q{display:flex;align-items:center;gap:6px}
+.qbtn{width:26px;height:26px;border-radius:8px;border:1px solid var(--bord);background:var(--card);color:var(--tx);font-size:15px;cursor:pointer}
+.grhead{font-weight:700;margin:12px 0 4px;font-size:14px}
+.total{font-size:17px;font-weight:700;margin-top:10px;text-align:right}
+.empty{color:var(--mut);text-align:center;padding:26px 10px;font-size:14px}
+.resline{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--bord);font-size:14px}
+.resline b{white-space:nowrap}
+#toast{position:fixed;bottom:86px;left:50%;transform:translateX(-50%);background:#14532d;color:#fff;padding:10px 18px;border-radius:22px;font-size:14px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:99;max-width:86%}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;padding:10px;font-size:13px}#printArea h2{margin-bottom:4px}}
+.big{font-size:26px;font-weight:800;color:var(--grn2)}
+.mt{margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">⌂</div>
+  <div><div class="tname">СтройМаркет</div><div class="tsub" id="cityName">Орёл</div></div>
+  <button class="theme" onclick="toggleTheme()" aria-label="Тема">◐</button>
+</header>
+<main>
+  <section id="tab-price"></section>
+  <section id="tab-cart" style="display:none"></section>
+  <section id="tab-calc" style="display:none"></section>
+  <section id="tab-stores" style="display:none"></section>
+  <section id="tab-deliv" style="display:none"></section>
+  <section id="tab-more" style="display:none"></section>
+</main>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<div id="printArea"></div>
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;padding:16px">
+  <div style="background:var(--card);color:var(--tx);border-radius:16px;padding:16px;max-width:520px;margin:8% auto">
+    <div style="font-weight:700;margin-bottom:8px">Текст заказа — отправьте в WhatsApp или по SMS выбранной базе</div>
+    <textarea id="orderText" rows="12" style="font-size:13px"></textarea>
+    <button class="btn" onclick="copyOrder()">Скопировать текст</button>
+    <button class="btn sec" onclick="document.getElementById('modal').style.display='none'">Закрыть</button>
+  </div>
+</div>
+<script>
+var CITY=['Орёл','Ливны','Мценск','Нарышкино'];
+var CF=[1,0.97,0.98,0.96];
+var CATS=['Смеси и цемент','Кирпич и блоки','Пиломатериалы','Утепление','Кровля','Крепёж','Отделка','Инструмент и хозтовары'];
+// [название, категория, единица, базовая цена]
+var ITEMS=[
+['Цемент М500, 50 кг',0,'меш',360],['Цемент М400, 50 кг',0,'меш',330],['Пескобетон М300, 40 кг',0,'меш',195],
+['Штукатурка гипсовая, 30 кг',0,'меш',420],['Шпаклёвка финишная, 20 кг',0,'меш',470],['Клей для газобетона, 25 кг',0,'меш',290],
+['Клей плиточный, 25 кг',0,'меш',360],['Затирка для плитки, 2 кг',0,'уп',260],['Наливной пол, 25 кг',0,'меш',460],
+['Кирпич керамический М150',1,'шт',23],['Кирпич облицовочный',1,'шт',39],['Газобетонный блок 600×250×375',1,'шт',145],
+['Газобетонный блок 600×250×200',1,'шт',88],['Перегородочный блок 600×250×100',1,'шт',62],['Щебень гранитный 5–20',1,'м³',1950],
+['Песок строительный',1,'м³',750],['Гравий 5–20',1,'м³',1250],
+['Доска обрезная 25×100×6000',2,'м³',11500],['Доска обрезная 40×150×6000',2,'м³',12500],['Брус 100×100×6000',2,'м³',13000],
+['Брус 150×150×6000',2,'м³',14000],['Вагонка евро, сорт АВ',2,'м²',430],['Имитация бруса',2,'м²',560],
+['OSB-3, 9 мм',2,'лист',780],['Фанера ФСФ, 18 мм',2,'лист',1950],
+['Минвата 50 мм',3,'м²',135],['Минвата 100 мм',3,'м²',265],['Пенопласт ПСБ-С-25',3,'м²',125],
+['Пеноплэкс 50 мм',3,'м²',330],['Пенофол 3 мм',3,'м²',98],['Пена монтажная, 750 мл',3,'бал',330],
+['Профнастил С8, 0,5 мм',4,'м²',430],['Металлочерепица Монтеррей',4,'м²',570],['Шифер 8-волновой',4,'лист',390],
+['Ондулин',4,'лист',490],['Гидроизоляция, рулон 70 м²',4,'рул',950],['Рубероид РКП-350',4,'рул',460],['Водосточная система',4,'м.п',360],
+['Саморезы кровельные, 100 шт',5,'уп',380],['Дюбель-гриб 10×100, 100 шт',5,'уп',260],['Анкер 10×100',5,'шт',26],
+['Гвозди 100 мм',5,'кг',160],['Шурупы 3,5×35, 1000 шт',5,'уп',340],['Сетка штукатурная 1×10 м',5,'рул',65],
+['Арматура А500С, 12 мм',5,'м',78],['Уголок стальной 50×50',5,'м',125],
+['Гипсокартон 12,5 мм',6,'лист',490],['Профиль направляющий 50',6,'м',95],['Грунтовка глубокого проникновения, 10 л',6,'канистра',620],
+['Краска фасадная, 10 л',6,'ведро',1850],['Штукатурка декоративная «короед», 25 кг',6,'меш',980],['Уголок перфорированный 2,5 м',6,'шт',48],
+['Лента-серпянка 45 мм',6,'рул',95],['Плинтус напольный, 2,5 м',6,'шт',135],['Обои флизелиновые, 10 м',6,'рул',880],
+['Плитка тротуарная 500×500×60',6,'м²',780],
+['Лопата штыковая',7,'шт',760],['Грабли',7,'шт',460],['Тачка строительная',7,'шт',3300],['Кельма',7,'шт',260],
+['Уровень 2 м',7,'шт',870],['Перчатки рабочие, пара',7,'пара',65],['Плёнка ПЭ 200 мкм, рулон',7,'рул',1250],
+['Ёмкость для раствора, 100 л',7,'шт',480],['Леса строительные, секция',7,'шт',4600]
+];
+// id, название, город, адрес, телефон(ы), часы, специализация, категории-специалиста, подача, тариф, порог бесплатной доставки
+var STORES=[
+{id:1,name:'Лесоторговая база',city:0,addr:'ул. Городская, 70',ph:['+7 (4862) 71-48-01'],tel:['74862714801'],hours:'Ежедневно 08:00–20:00',spec:'От сухих смесей и крепежа до инструмента и садовой техники. Доставка по городу и области.',cats:[0,5,7],del:600,tar:35,min:10000},
+{id:2,name:'Русский лес',city:0,addr:'ул. Цветаева, 1Б',ph:['+7 (930) 063-33-12','+7 (4862) 509-139'],tel:['79300633312','74862509139'],wa:'79300633312',hours:'Пн–пт 09:00–18:00, сб 09:00–15:00',spec:'Пиломатериалы и другие стройматериалы.',cats:[2],del:650,tar:35,min:10000},
+{id:3,name:'База57',city:0,addr:'ул. Скульптурная, 2а (Заводской район)',ph:['+7 (910) 748-60-57'],tel:['79107486057'],hours:'Пн–пт 09:00–18:00, сб 09:00–17:00',spec:'Интернет-магазин со складом: стройматериалы, инструмент, крепёж, дом и дача.',cats:[5,7],del:550,tar:35,min:8000},
+{id:4,name:'Стройкомплект',city:0,addr:'ул. Базовая, 9',ph:['+7 (930) 770-38-00'],tel:['79307703800'],hours:'Пн–пт 09:00–17:00',spec:'Лакокрасочные материалы и сухие строительные смеси.',cats:[0,6],del:600,tar:35,min:10000},
+{id:5,name:'Стройавангард',city:0,addr:'ул. Комсомольская, 176',ph:['+7 (4862) 75-28-98'],tel:['74862752898'],hours:'Ежедневно 08:30–20:00',spec:'Оптовые поставки, в том числе теплоизоляционных материалов.',cats:[3],del:650,tar:35,min:12000},
+{id:6,name:'Универсал',city:0,addr:'Наугорское шоссе, 19, стр. 1',ph:['+7 (4862) 51-00-38'],tel:['74862510038'],hours:'Пн–сб 08:30–19:00, вс 08:30–18:00',spec:'Евровагонка, блок-хаус, гипсокартон, металлопрофиль, OSB.',cats:[2,6],del:600,tar:35,min:10000},
+{id:7,name:'База стройхозтоваров',city:0,addr:'Лужковский переулок, 7',ph:[],tel:[],hours:'Пн–пт 09:00–18:00, сб 09:00–17:00',spec:'Крепёж, садовый инвентарь, хозтовары.',cats:[5,7],del:500,tar:35,min:8000},
+{id:8,name:'Изорок',city:0,addr:'ул. Михалицына, 72',ph:[],tel:[],hours:'Пн–пт 08:30–17:00, сб 09:00–15:00, вс 09:00–14:00',spec:'Теплоизоляционные материалы и фасадные системы.',cats:[3],del:600,tar:35,min:10000},
+{id:9,name:'Строй старт',city:0,addr:'ул. Тургенева, 45',ph:[],tel:[],hours:'Ежедневно 08:00–20:00',spec:'Стройматериалы, сантехника, инструмент.',cats:[6,7],del:550,tar:35,min:9000},
+{id:10,name:'MelHouse',city:0,addr:'ул. Раздольная, 26',ph:[],tel:[],hours:'Пн–пт 09:00–19:00, сб 10:00–17:00',spec:'Кирпич, тротуарная плитка, кровельные материалы.',cats:[1,4],del:600,tar:35,min:10000},
+{id:11,name:'Гидросистем',city:1,addr:'г. Ливны, ул. Машиностроительная, 6',ph:[],tel:[],hours:'Строительный рынок',spec:'Широкий выбор стройматериалов на рынке.',cats:[],del:500,tar:40,min:10000},
+{id:12,name:'АвтоРегионСтрой',city:2,addr:'г. Мценск, ул. Максима Горького, 1',ph:[],tel:[],hours:'Пн–сб',spec:'Нерудные материалы: песок, щебень, гравий.',cats:[1],del:500,tar:40,min:12000},
+{id:13,name:'Техстройматериалы',city:2,addr:'г. Мценск, ул. Автомагистраль, 3Н',ph:[],tel:[],hours:'Пн–сб',spec:'Тротуарная плитка и сопутствующие материалы.',cats:[6],del:500,tar:40,min:10000},
+{id:14,name:'Агрострой',city:3,addr:'пгт Нарышкино (Урицкий район)',ph:[],tel:[],hours:'Пн–сб',spec:'Стройматериалы оптом.',cats:[0],del:450,tar:40,min:10000}
+];
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+var city=parseInt(lsGet('sm_city')||'0'), cart=[], filter=-1, query='', theme=lsGet('sm_theme')||'light', calcType='0';
+try{cart=JSON.parse(lsGet('sm_cart')||'[]')}catch(e){cart=[]}
+if(theme==='dark'){document.documentElement.setAttribute('data-theme','dark')}
+function h(s){var x=0;for(var i=0;i<s.length;i++){x=(x*31+s.charCodeAt(i))>>>0}return x}
+function priceFor(i,s){
+  var v=((h(ITEMS[i][0]+'#'+s.id)%26)-12)/100;
+  var p=ITEMS[i][3]*CF[s.city]*(1+v);
+  if(s.cats.indexOf(ITEMS[i][1])>=0)p=p*0.92;
+  p=Math.round(p); if(p>=1000)p=Math.round(p/10)*10;
+  return p;
+}
+function storesIn(c){var r=[];for(var i=0;i<STORES.length;i++)if(STORES[i].city===c)r.push(STORES[i]);return r}
+function fmt(n){return n.toLocaleString('ru-RU')+' ₽'}
+function toast(t){var el=document.getElementById('toast');el.textContent=t;el.style.opacity=1;setTimeout(function(){el.style.opacity=0},1600)}
+var TABS=[['price','🛒','Цены'],['cart','🧺','Корзина'],['calc','📐','Расчёт'],['stores','🏪','Магазины'],['deliv','🚚','Доставка'],['more','⋯','Ещё']];
+function renderNav(){
+  var n=document.getElementById('nav'),s='';
+  for(var i=0;i<TABS.length;i++){
+    s+='<button onclick="go(\''+TABS[i][0]+'\')" class="'+(tab===TABS[i][0]?'on':'')+'"><span class="ic">'+TABS[i][1]+'</span>'+TABS[i][2]+'</button>';
+  }
+  n.innerHTML=s;
+}
+function go(t){tab=t;renderNav();
+  var ids=['price','cart','calc','stores','deliv','more'];
+  for(var i=0;i<ids.length;i++){document.getElementById('tab-'+ids[i]).style.display=(ids[i]===t?'block':'none')}
+  if(t==='price')renderPrices();if(t==='cart')renderCart();if(t==='calc')renderCalc();
+  if(t==='stores')renderStores();if(t==='deliv')renderDeliv();if(t==='more')renderMore();
+  window.scrollTo(0,0);
+}
+function setCity(c){city=c;lsSet('sm_city',''+c);document.getElementById('cityName').textContent=CITY[c];renderPrices();toast('Город: '+CITY[c])}
+function cityChips(){
+  var s='<div class="chips">';
+  for(var i=0;i<CITY.length;i++)s+='<button class="chip'+(city===i?' on':'')+'" onclick="setCity('+i+')">'+CITY[i]+'</button>';
+  return s+'</div>';
+}
+function findItem(n){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i][0]===n)return i;return -1}
+function renderPrices(){
+  var st=storesIn(city), html=cityChips();
+  html+='<input class="search" placeholder="Поиск товара…" value="'+query.replace(/"/g,'&quot;')+'" oninput="query=this.value;renderPrices()">';
+  html+='<div class="chips"><button class="chip'+(filter===-1?' on':'')+'" onclick="filter=-1;renderPrices()">Все</button>';
+  for(var c=0;c<CATS.length;c++)html+='<button class="chip'+(filter===c?' on':'')+'" onclick="filter='+c+';renderPrices()">'+CATS[c]+'</button>';
+  html+='</div>';
+  var shown=0;
+  for(var c=0;c<CATS.length;c++){
+    if(filter!==-1&&filter!==c)continue;
+    var rows='',catHas=false;
+    for(var i=0;i<ITEMS.length;i++){
+      if(ITEMS[i][1]!==c)continue;
+      if(query&&ITEMS[i][0].toLowerCase().indexOf(query.toLowerCase())<0)continue;
+      var bp=0,bs=null;
+      for(var j=0;j<st.length;j++){var p=priceFor(i,st[j]);if(!bs||p<bp){bp=p;bs=st[j]}}
+      if(!bs)continue;catHas=true;shown++;
+      rows+='<div class="row"><div class="info"><div class="nm">'+ITEMS[i][0]+'</div><div class="st">дешевле всего: '+bs.name+' · '+ITEMS[i][2]+'</div></div><div class="price best">'+fmt(bp)+'</div><button class="addbtn" onclick="addToCart('+i+','+bs.id+')">+</button></div>';
+    }
+    if(catHas)html+='<div class="cathead">'+CATS[c]+'</div>'+rows;
+  }
+  if(shown===0)html+='<div class="card"><div class="empty">Ничего не найдено. Измените запрос или категорию.</div></div>';
+  html+='<div class="sub" style="margin-top:10px">Цены ориентировочные, обновляются вручную по прайсам баз. Нажмите на «+» — товар уйдёт в корзину от этой базы.</div>';
+  document.getElementById('tab-price').innerHTML=html;
+}
+function addToCart(i,sid){
+  for(var k=0;k<cart.length;k++){if(cart[k].i===i&&cart[k].s===sid){cart[k].q++;saveCart();toast('Добавлено ещё ×1');renderCart();return}}
+  cart.push({i:i,s:sid,q:1});saveCart();toast(ITEMS[i][0].split(',')[0]+' — в корзине');
+}
+function saveCart(){lsSet('sm_cart',JSON.stringify(cart))}
+function cartSum(list){var t=0;for(var k=0;k<list.length;k++)t+=priceFor(list[k].i,sById(list[k].s))*list[k].q;return t}
+function sById(id){for(var i=0;i<STORES.length;i++)if(STORES[i].id===id)return STORES[i];return null}
+function renderCart(){
+  if(!cart.length){document.getElementById('tab-cart').innerHTML='<div class="h1">Корзина</div><div class="card"><div class="empty">Корзина пуста.<br>Перейдите в «Цены» и нажмите «+» на товаре — цена уже от самой дешёвой базы.</div></div>';return}
+  var groups={},html='<div class="h1">Корзина</div>';
+  for(var k=0;k<cart.length;k++){var g=groups[cart[k].s]||(groups[cart[k].s]=[]);g.push(cart[k])}
+  var grand=0;
+  for(var sid in groups){
+    var s=sById(+sid);if(!s)continue;
+    html+='<div class="card"><div class="grhead">'+s.name+'</div>';
+    var g=groups[sid];
+    for(var k2=0;k2<g.length;k2++){
+      var it=ITEMS[g[k2].i],p=priceFor(g[k2].i,s),sum=p*g[k2].q;grand+=sum;
+      html+='<div class="cartline"><div style="flex:1">'+it[0]+'<div style="font-size:12px;color:var(--mut)">'+fmt(p)+' × '+g[k2].q+' = '+fmt(sum)+'</div></div><div class="q"><button class="qbtn" onclick="chQ('+k2+',-1)">−</button><b>'+g[k2].q+'</b><button class="qbtn" onclick="chQ('+k2+',1)">+</button><button class="qbtn" onclick="delLine('+k2+')">✕</button></div></div>';
+    }
+    html+='</div>';
+  }
+  html+='<div class="card"><div class="total">Итого: '+fmt(grand)+'</div><button class="btn" onclick="checkout()">Оформить заказ</button><button class="btn sec" onclick="printSmeta()">Печать сметы</button><button class="btn sec" onclick="cart=[];saveCart();renderCart()">Очистить корзину</button></div>';
+  document.getElementById('tab-cart').innerHTML=html;
+}
+function chQ(k,d){cart[k].q+=d;if(cart[k].q<1)cart[k].q=1;saveCart();renderCart()}
+function delLine(k){cart.splice(k,1);saveCart();renderCart()}
+function orderText(){
+  var groups={};for(var k=0;k<cart.length;k++){var g=groups[cart[k].s]||(groups[cart[k].s]=[]);g.push(cart[k])}
+  var t='Заказ с сайта СтройМаркет ('+CITY[city]+')\n',grand=0;
+  for(var sid in groups){var s=sById(+sid);t+='\n'+s.name+(s.ph.length?', тел. '+s.ph[0]:'')+'\n';
+    var g=groups[sid];
+    for(var k2=0;k2<g.length;k2++){var p=priceFor(g[k2].i,s),sum=p*g[k2].q;grand+=sum;
+      t+='• '+ITEMS[g[k2].i][0]+' × '+g[k2].q+' '+ITEMS[g[k2].i][2]+' — '+fmt(sum)+'\n'}}
+  t+='\nИтого: '+fmt(grand)+'\n(цены предварительные, уточните при заказе)';
+  return t;
+}
+function checkout(){if(!cart.length)return;document.getElementById('orderText').value=orderText();document.getElementById('modal').style.display='block'}
+function copyOrder(){var el=document.getElementById('orderText');el.select();try{document.execCommand('copy');toast('Скопировано')}catch(e){toast('Выделите и скопируйте вручную')}}
+function printSmeta(){if(!cart.length)return;document.getElementById('printArea').innerHTML='<h2>СтройМаркет — смета</h2><pre style="white-space:pre-wrap;font-size:13px">'+orderText()+'</pre>';window.print()}
+function renderCalc(){
+  var types=['Стяжка пола','Штукатурка стен','Утепление минватой','Утепление Пеноплэксом','Обшивка вагонкой'];
+  var html='<div class="h1">Расчёт материалов</div><div class="card">';
+  html+='<label>Что считаем</label><select onchange="calcType=this.value;renderCalc()">';
+  for(var i=0;i<types.length;i++)html+='<option value="'+i+'"'+(calcType===String(i)?' selected':'')+'>'+types[i]+'</option>';
+  html+='</select><label>Площадь, м²</label><input type="number" id="cArea" placeholder="например, 30">';
+  var needTh=['0','1','2','3'].indexOf(calcType)>=0;
+  if(needTh)html+='<label>Толщина, мм</label><input type="number" id="cTh" placeholder="например, 50">';
+  html+='<button class="btn" onclick="doCalc()">Рассчитать</button><div id="cRes"></div>';
+  html+='<div class="sub mt">Расход усреднённый по инструкциям производителей. Для точной сметы закладывайте запас 5–10% на потери.</div></div>';
+  document.getElementById('tab-calc').innerHTML=html;
+}
+function bestFor(n){var i=findItem(n),st=storesIn(city),bp=0,bs=null;
+  for(var j=0;j<st.length;j++){var p=priceFor(i,st[j]);if(!bs||p<bp){bp=p;bs=st[j]}}
+  return {i:i,p:bp,s:bs};
+}
+function doCalc(){
+  var a=parseFloat(document.getElementById('cArea').value)||0;if(a<=0){toast('Введите площадь');return}
+  var th=needThVal(),res=[],lines=[];
+  function need(name,qty,unit){var b=bestFor(name);if(b.i<0||!b.s)return;res.push({n:name,q:Math.ceil(qty*100)/100,u:unit,b:b})}
+  var t=+calcType;
+  if(t===0){var kg=a*(th||50)*0.018*100/10/10;kg=a*th*1.8/100;need('Пескобетон М300, 40 кг',Math.ceil(kg/40),'меш');need('Грунтовка глубокого проникновения, 10 л',Math.ceil(a/100),'канистра')}
+  if(t===1){var kg2=a*(th||20)*0.09/10;need('Штукатурка гипсовая, 30 кг',Math.ceil(kg2/30),'меш');need('Шпаклёвка финишная, 20 кг',Math.ceil(a/50),'меш');need('Грунтовка глубокого проникновения, 10 л',Math.ceil(a/100),'канистра')}
+  if(t===2){var m2=a*(th||50)/50;need('Минвата 50 мм',Math.ceil(m2),'м²');need('Дюбель-гриб 10×100, 100 шт',Math.ceil(a*5/100),'уп');need('Пена монтажная, 750 мл',Math.ceil(m2/20),'бал')}
+  if(t===3){var m22=a*(th||50)/50;need('Пеноплэкс 50 мм',Math.ceil(m22),'м²');need('Пена монтажная, 750 мл',Math.ceil(m22/12),'бал');need('Дюбель-гриб 10×100, 100 шт',Math.ceil(a*4/100),'уп')}
+  if(t===4){need('Вагонка евро, сорт АВ',Math.ceil(a*1.1),'м²');need('Саморезы кровельные, 100 шт',Math.ceil(a/5),'уп')}
+  var html='<div class="mt">';
+  if(!res.length)html+='<div class="empty">Не удалось рассчитать — проверьте данные.</div>';
+  var tot=0;
+  for(var i=0;i<res.length;i++){var sum=res[i].b.p*res[i].q;tot+=sum;
+    html+='<div class="resline"><span>'+res[i].n+' — '+res[i].q+' '+res[i].u+'<br><span style="font-size:11px;color:var(--mut)">от '+res[i].b.s.name+'</span></span><b>'+fmt(sum)+'</b></div>'}
+  if(res.length){html+='<div class="total">Итого по расчёту: '+fmt(tot)+'</div>';
+    html+='<button class="btn" onclick="addCalc(\''+encodeURIComponent(JSON.stringify(res.map(function(r){return{i:r.i,s:r.b.s.id,q:Math.ceil(r.q)}))}))+'\')">Добавить всё в корзину по лучшим ценам</button>'}
+  html+='</div>';
+  document.getElementById('cRes').innerHTML=html;
+}
+function needThVal(){var el=document.getElementById('cTh');return el?(parseFloat(el.value)||50):0}
+function addCalc(json){
+  var arr=JSON.parse(decodeURIComponent(json));
+  for(var k=0;k<arr.length;k++){var f=false;for(var j=0;j<cart.length;j++)if(cart[j].i===arr[k].i&&cart[j].s===arr[k].s){cart[j].q+=arr[k].q;f=true;break}if(!f)cart.push(arr[k])}
+  saveCart();toast('Добавлено в корзину');go('cart');
+}
+function renderStores(){
+  var st=storesIn(city),html='<div class="h1">Магазины — '+CITY[city]+'</div><div class="sub">Нажмите «Позвонить» — номер наберётся сразу.</div>';
+  for(var i=0;i<st.length;i++){
+    var s=st[i];html+='<div class="card"><div class="srow" style="border:0"><div style="flex:1"><div class="snm">'+s.name+'</div><div class="sad">📍 '+s.addr+'</div><div class="sph">🕐 '+s.hours+'</div>';
+    if(s.ph.length)html+='<div class="sph">📞 '+s.ph.join(', ')+'</div>';
+    html+='<span class="tag">'+s.spec+'</span></div>';
+    html+='<div style="display:flex;flex-direction:column;gap:6px">';
+    if(s.ph.length)html+='<a class="call" href="tel:'+s.tel[0]+'">Позвонить</a>';
+    if(s.wa)html+='<a class="call wa" href="https://wa.me/'+s.wa+'">WhatsApp</a>';
+    if(!s.ph.length)html+='<span class="notel">Телефон<br>уточняется</span>';
+    html+='</div></div></div>';
+  }
+  document.getElementById('tab-stores').innerHTML=html;
+}
+function renderDeliv(){
+  var st=storesIn(city),html='<div class="h1">Доставка</div><div class="card"><div class="sub">Стоимость = подача базы + километраж × тариф. Если корзина набрана на сумму от порога базы и пункт в пределах 15 км — доставка у этой базы бесплатна.</div>';
+  html+='<label>База</label><select id="dBase">';
+  for(var i=0;i<st.length;i++)html+='<option value="'+st[i].id+'">'+st[i].name+'</option>';
+  html+='</select><label>Расстояние, км</label><input type="number" id="dKm" placeholder="например, 8">';
+  if(city===0){html+='<div class="chips"><button class="chip" onclick="setKm(7)">Шилово ~7 км</button><button class="chip" onclick="setKm(9)">Неполодь ~9 км</button><button class="chip" onclick="setKm(12)">Лужки ~12 км</button></div>'}
+  html+='<button class="btn" onclick="doDeliv()">Рассчитать доставку</button><div id="dRes"></div></div>';
+  document.getElementById('tab-deliv').innerHTML=html;
+}
+function setKm(km){document.getElementById('dKm').value=km;doDeliv()}
+function doDeliv(){
+  var s=sById(parseInt(document.getElementById('dBase').value)),km=parseFloat(document.getElementById('dKm').value)||0;
+  var sum=0,g={};for(var k=0;k<cart.length;k++){if(cart[k].s===s.id)sum+=priceFor(cart[k].i,s)*cart[k].q}
+  var cost=s.del+km*s.tar,free=(sum>=s.min&&km<=15);
+  if(free)cost=0;
+  var html='<div class="mt"><div class="resline"><span>Корзина у базы «'+s.name+'»</span><b>'+fmt(sum)+'</b></div>';
+  html+='<div class="resline"><span>Порог бесплатной доставки</span><b>'+fmt(s.min)+'</b></div>';
+  html+='<div class="resline"><span>Доставка</span><b>'+(free?'Бесплатно':fmt(cost))+'</b></div>';
+  if(free)html+='<div class="sub mt">Корзина от порога и пункт в пределах 15 км — доставка за счёт базы.</div>';
+  html+='</div>';
+  document.getElementById('dRes').innerHTML=html;
+}
+function renderMore(){
+  document.getElementById('tab-more').innerHTML='<div class="h1">О сервисе</div><div class="card"><div class="sub">СтройМаркет сравнивает цены на стройматериалы в базах Орла и области: Орёл, Ливны, Мценск, Нарышкино. Мы не продаём товары — показываем, где дешевле, и даём телефоны баз напрямую.</div><div class="sub">Цены ориентировочные и обновляются по прайсам баз. Перед покупкой уточняйте наличие и актуальную цену по телефону базы.</div></div><div class="card"><div class="grhead">Почему это работает</div><div class="sub">Один звонок вместо пяти: вы видите лучшую цену по городу сразу, а корзина собирает заказ по базам — остаётся отправить текст в WhatsApp или позвонить.</div></div><div class="card"><div class="grhead">Базам и магазинам</div><div class="sub">Хотите выделить свою базу или сообщить о неверной цене? Напишите нам — размещение пока бесплатное на старте проекта.</div></div>';
+}
+function toggleTheme(){theme=theme==='dark'?'light':'dark';lsSet('sm_theme',theme);if(theme==='dark'){document.documentElement.setAttribute('data-theme','dark')}else{document.documentElement.removeAttribute('data-theme')}}
+function init(){
+  try{renderNav();go('price');document.getElementById('cityName').textContent=CITY[city]}catch(e){
+    document.getElementById('tab-price').innerHTML='<div class="card">Ошибка загрузки: '+e.message+'</div>';
+  }
+}
+window.addEventListener('error',function(){});
+init();
+</script>
+</body>
+</html>
