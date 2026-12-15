@@ -1,0 +1,1272 @@
+<!DOCTYPE html><html lang='ru'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<meta name='description' content='СтройМаркет — сравнение цен на стройматериалы в Орле и Орловской области: 14 баз, калькулятор, доставка.'>
+<title>СтройМаркет — цены на стройматериалы в Орле и области</title>
+<style>
+:root{--g:#1b7a3f;--gd:#0f5a2c;--bg:#f2f5f1;--card:#fff;--tx:#1d2b22;--mut:#6b7c70;--line:#dbe4dc;--bestbg:#e7f6ec;--besttx:#147a3d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:15px}
+header{background:linear-gradient(180deg,#1b7a3f,#0f5a2c);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header .logo{width:34px;height:34px;background:#fff;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+header b{font-size:19px;display:block}header small{opacity:.85;font-size:12px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:60px;z-index:4}
+nav button{white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:20px;padding:7px 14px;font-size:13px;color:var(--tx);cursor:pointer}
+nav button.on{background:var(--g);color:#fff;border-color:var(--g)}
+.wrap{max-width:1100px;margin:0 auto;padding:14px}
+section{display:none}section.on{display:block}
+h2{font-size:20px;margin:4px 0 10px}h3{font-size:15px;margin:12px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.muted{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:left}
+th{background:#eef4ef}
+td.best{background:var(--bestbg);color:var(--besttx);font-weight:700;cursor:pointer;white-space:nowrap}
+td.prc{cursor:pointer;white-space:nowrap}
+button.act,a.act{background:var(--g);color:#fff;border:0;border-radius:9px;padding:9px 14px;font-size:14px;cursor:pointer;margin:4px 6px 0 0;display:inline-block;text-decoration:none}
+button.ghost{background:var(--card);color:var(--g);border:1px solid var(--g)}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;padding:9px;font-size:14px;width:100%;background:var(--card);color:var(--tx)}
+label{display:block;margin:8px 0 3px;font-size:13px;color:var(--mut)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.cartline{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.store{border-left:4px solid var(--g)}
+.wa{background:#25a34a}
+body.dark{--bg:#101613;--card:#18211c;--tx:#e8efe9;--mut:#93a89a;--line:#2a3630;--bestbg:#1d3a28;--besttx:#7fd6a0}
+body.dark th{background:#1d2822}
+body.dark nav button{background:var(--card)}
+@media print{header,nav,.noprint{display:none!important}section{display:block!important}}
+</style></head><body>
+<header><div class='logo'>&#127968;</div><div><b>СтройМаркет</b><small id='citySub'>Орёл</small></div>
+<button class='act ghost' style='margin-left:auto' onclick='tg()'><span id='thIco'>&#9789;</span></button></header>
+<nav>
+<button id='nb0' class='on' onclick='go(0)'>Цены</button>
+<button id='nb1' class='' onclick='go(1)'>Корзина</button>
+<button id='nb2' class='' onclick='go(2)'>Расчёт</button>
+<button id='nb3' class='' onclick='go(3)'>Магазины</button>
+<button id='nb4' class='' onclick='go(4)'>Доставка</button>
+<button id='nb5' class='' onclick='go(5)'>Ещё</button>
+</nav><div class='wrap'>
+<section id='s0' class='on'>
+<div class='card'><div class='row'><select id='citySel' onchange='setCity()'>
+<option>Орёл</option>
+<option>Ливны</option>
+<option>Мценск</option>
+<option>Нарышкино</option>
+</select><input id='q' placeholder='Поиск: цемент, кирпич…' oninput='draw()'></div>
+<p class='muted' style='margin-top:6px'>Тап по цене — товар в корзине от этой базы. Зелёным — лучшая цена.</p></div>
+<div class='card' style='padding:0;overflow-x:auto' id='tbl0'><table>
+<tr><th style='min-width:150px'>Товар</th><th>Ед.</th>
+<th>Лесоторговая база</th>
+<th>Русский лес</th>
+<th>База57</th>
+<th>Стройкомплект</th>
+<th>Стройавангард</th>
+<th>Универсал</th>
+<th>База стройхозтоваров</th>
+<th>Изорок</th>
+<th>Строй старт</th>
+<th>MelHouse</th>
+</tr>
+<tr><td colspan='12' style='background:#eef4ef;font-weight:700'>Смеси и вяжущие</td></tr>
+<tr><td>Цемент М500 (50 кг)</td><td>меш.</td>
+<td class='best' onclick='add(0,0)'>460 &#8381;</td>
+<td class='prc' onclick='add(0,1)'>525 &#8381;</td>
+<td class='prc' onclick='add(0,2)'>465 &#8381;</td>
+<td class='prc' onclick='add(0,3)'>530 &#8381;</td>
+<td class='prc' onclick='add(0,4)'>470 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(0,8)'>480 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Цемент М400 (50 кг)</td><td>меш.</td>
+<td class='best' onclick='add(1,0)'>435 &#8381;</td>
+<td class='prc' onclick='add(1,1)'>495 &#8381;</td>
+<td class='prc' onclick='add(1,2)'>440 &#8381;</td>
+<td class='prc' onclick='add(1,3)'>500 &#8381;</td>
+<td class='prc' onclick='add(1,4)'>445 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(1,8)'>455 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Гипс строительный (30 кг)</td><td>меш.</td>
+<td class='prc' onclick='add(2,0)'>430 &#8381;</td>
+<td class='best' onclick='add(2,1)'>380 &#8381;</td>
+<td class='prc' onclick='add(2,2)'>435 &#8381;</td>
+<td class='best' onclick='add(2,3)'>380 &#8381;</td>
+<td class='prc' onclick='add(2,4)'>435 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(2,8)'>445 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Песок карьерный (м3)</td><td>м³</td>
+<td class='prc' onclick='add(3,0)'>1035 &#8381;</td>
+<td class='prc' onclick='add(3,1)'>920 &#8381;</td>
+<td class='prc' onclick='add(3,2)'>1045 &#8381;</td>
+<td class='prc' onclick='add(3,3)'>930 &#8381;</td>
+<td class='prc' onclick='add(3,4)'>1055 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(3,8)'>835 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Щебень гранитный 5-20 (м3)</td><td>м³</td>
+<td class='best' onclick='add(4,0)'>2365 &#8381;</td>
+<td class='prc' onclick='add(4,1)'>2705 &#8381;</td>
+<td class='prc' onclick='add(4,2)'>2390 &#8381;</td>
+<td class='prc' onclick='add(4,3)'>2730 &#8381;</td>
+<td class='prc' onclick='add(4,4)'>2420 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(4,8)'>2470 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>ПГС (м3)</td><td>м³</td>
+<td class='best' onclick='add(5,0)'>1370 &#8381;</td>
+<td class='prc' onclick='add(5,1)'>1555 &#8381;</td>
+<td class='prc' onclick='add(5,2)'>1385 &#8381;</td>
+<td class='prc' onclick='add(5,3)'>1570 &#8381;</td>
+<td class='prc' onclick='add(5,4)'>1400 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(5,8)'>1430 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td colspan='12' style='background:#eef4ef;font-weight:700'>Кирпич и блоки</td></tr>
+<tr><td>Кирпич керамический полнотелый (шт)</td><td>шт</td>
+<td class='prc' onclick='add(6,0)'>25 &#8381;</td>
+<td class='best' onclick='add(6,1)'>20 &#8381;</td>
+<td class='prc' onclick='add(6,2)'>25 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(6,8)'>25 &#8381;</td>
+<td class='best' onclick='add(6,9)'>20 &#8381;</td>
+</tr>
+<tr><td>Кирпич облицовочный (шт)</td><td>шт</td>
+<td class='prc' onclick='add(7,0)'>40 &#8381;</td>
+<td class='prc' onclick='add(7,1)'>35 &#8381;</td>
+<td class='best' onclick='add(7,2)'>30 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(7,8)'>30 &#8381;</td>
+<td class='prc' onclick='add(7,9)'>35 &#8381;</td>
+</tr>
+<tr><td>Блок газобетонный D500 (м3)</td><td>м³</td>
+<td class='best' onclick='add(8,0)'>5545 &#8381;</td>
+<td class='prc' onclick='add(8,1)'>6315 &#8381;</td>
+<td class='prc' onclick='add(8,2)'>5605 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(8,8)'>5780 &#8381;</td>
+<td class='prc' onclick='add(8,9)'>6550 &#8381;</td>
+</tr>
+<tr><td>Блок керамзитобетонный (шт)</td><td>шт</td>
+<td class='prc' onclick='add(9,0)'>115 &#8381;</td>
+<td class='best' onclick='add(9,1)'>100 &#8381;</td>
+<td class='prc' onclick='add(9,2)'>115 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(9,8)'>120 &#8381;</td>
+<td class='prc' onclick='add(9,9)'>105 &#8381;</td>
+</tr>
+<tr><td>Плитка тротуарная (м2)</td><td>м²</td>
+<td class='prc' onclick='add(10,0)'>1025 &#8381;</td>
+<td class='best' onclick='add(10,1)'>910 &#8381;</td>
+<td class='prc' onclick='add(10,2)'>1035 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(10,8)'>1065 &#8381;</td>
+<td class='prc' onclick='add(10,9)'>950 &#8381;</td>
+</tr>
+<tr><td colspan='12' style='background:#eef4ef;font-weight:700'>Пиломатериалы</td></tr>
+<tr><td>Доска обрезная 25х150 (м3)</td><td>м³</td>
+<td class='best' onclick='add(11,0)'>10350 &#8381;</td>
+<td class='prc' onclick='add(11,1)'>11845 &#8381;</td>
+<td class='prc' onclick='add(11,2)'>10465 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(11,5)'>12075 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(11,8)'>10810 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Доска обрезная 50х150 (м3)</td><td>м³</td>
+<td class='best' onclick='add(12,0)'>12415 &#8381;</td>
+<td class='prc' onclick='add(12,1)'>14080 &#8381;</td>
+<td class='prc' onclick='add(12,2)'>12545 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(12,5)'>14335 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(12,8)'>12930 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Брус 100х100 (м3)</td><td>м³</td>
+<td class='prc' onclick='add(13,0)'>14040 &#8381;</td>
+<td class='best' onclick='add(13,1)'>12420 &#8381;</td>
+<td class='prc' onclick='add(13,2)'>14175 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(13,5)'>12690 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(13,8)'>14580 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Брус 150х150 (м3)</td><td>м³</td>
+<td class='prc' onclick='add(14,0)'>16540 &#8381;</td>
+<td class='prc' onclick='add(14,1)'>14750 &#8381;</td>
+<td class='prc' onclick='add(14,2)'>16690 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(14,5)'>15050 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(14,8)'>13410 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Вагонка сосна АВ (м2)</td><td>м²</td>
+<td class='best' onclick='add(15,0)'>445 &#8381;</td>
+<td class='prc' onclick='add(15,1)'>510 &#8381;</td>
+<td class='prc' onclick='add(15,2)'>450 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(15,5)'>520 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(15,8)'>465 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Блок-хаус (м2)</td><td>м²</td>
+<td class='prc' onclick='add(16,0)'>720 &#8381;</td>
+<td class='best' onclick='add(16,1)'>635 &#8381;</td>
+<td class='prc' onclick='add(16,2)'>725 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(16,5)'>650 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(16,8)'>750 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Евровагонка (м2)</td><td>м²</td>
+<td class='prc' onclick='add(17,0)'>685 &#8381;</td>
+<td class='best' onclick='add(17,1)'>610 &#8381;</td>
+<td class='prc' onclick='add(17,2)'>690 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(17,5)'>620 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(17,8)'>710 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>ОСП-3 9 мм (лист)</td><td>лист</td>
+<td class='best' onclick='add(18,0)'>935 &#8381;</td>
+<td class='prc' onclick='add(18,1)'>1070 &#8381;</td>
+<td class='prc' onclick='add(18,2)'>945 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(18,5)'>1090 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(18,8)'>975 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Фанера ФК 18 мм (лист)</td><td>лист</td>
+<td class='best' onclick='add(19,0)'>1825 &#8381;</td>
+<td class='prc' onclick='add(19,1)'>2070 &#8381;</td>
+<td class='prc' onclick='add(19,2)'>1845 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(19,5)'>2110 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(19,8)'>1900 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Рейка 20х40 (м)</td><td>м</td>
+<td class='prc' onclick='add(20,0)'>55 &#8381;</td>
+<td class='best' onclick='add(20,1)'>50 &#8381;</td>
+<td class='prc' onclick='add(20,2)'>55 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(20,5)'>50 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(20,8)'>60 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Доска пола 36 мм (м2)</td><td>м²</td>
+<td class='prc' onclick='add(21,0)'>1080 &#8381;</td>
+<td class='prc' onclick='add(21,1)'>960 &#8381;</td>
+<td class='prc' onclick='add(21,2)'>1090 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(21,5)'>980 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(21,8)'>870 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Брусок строганый (м)</td><td>м</td>
+<td class='best' onclick='add(22,0)'>65 &#8381;</td>
+<td class='prc' onclick='add(22,1)'>75 &#8381;</td>
+<td class='best' onclick='add(22,2)'>65 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(22,5)'>75 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(22,8)'>65 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td colspan='12' style='background:#eef4ef;font-weight:700'>Утеплители</td></tr>
+<tr><td>Минвата 50 мм (м2)</td><td>м²</td>
+<td class='prc' onclick='add(23,0)'>145 &#8381;</td>
+<td class='prc' onclick='add(23,1)'>160 &#8381;</td>
+<td class='prc' onclick='add(23,2)'>145 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(23,4)'>145 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(23,7)'>130 &#8381;</td>
+<td class='prc' onclick='add(23,8)'>150 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Минвата 100 мм (м2)</td><td>м²</td>
+<td class='prc' onclick='add(24,0)'>305 &#8381;</td>
+<td class='best' onclick='add(24,1)'>275 &#8381;</td>
+<td class='prc' onclick='add(24,2)'>310 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(24,4)'>315 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(24,7)'>280 &#8381;</td>
+<td class='prc' onclick='add(24,8)'>320 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Пенопласт ПСБ-С 25 (м2)</td><td>м²</td>
+<td class='best' onclick='add(25,0)'>145 &#8381;</td>
+<td class='prc' onclick='add(25,1)'>165 &#8381;</td>
+<td class='best' onclick='add(25,2)'>145 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(25,4)'>150 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(25,7)'>170 &#8381;</td>
+<td class='prc' onclick='add(25,8)'>150 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Пеноплэкс 50 мм (м2)</td><td>м²</td>
+<td class='best' onclick='add(26,0)'>400 &#8381;</td>
+<td class='prc' onclick='add(26,1)'>455 &#8381;</td>
+<td class='prc' onclick='add(26,2)'>405 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(26,4)'>405 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(26,7)'>465 &#8381;</td>
+<td class='prc' onclick='add(26,8)'>415 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Эковата (меш 15 кг)</td><td>меш.</td>
+<td class='prc' onclick='add(27,0)'>1375 &#8381;</td>
+<td class='best' onclick='add(27,1)'>1215 &#8381;</td>
+<td class='prc' onclick='add(27,2)'>1390 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(27,4)'>1405 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(27,7)'>1255 &#8381;</td>
+<td class='prc' onclick='add(27,8)'>1430 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Изовер (рулон)</td><td>рул.</td>
+<td class='prc' onclick='add(28,0)'>1360 &#8381;</td>
+<td class='prc' onclick='add(28,1)'>1210 &#8381;</td>
+<td class='prc' onclick='add(28,2)'>1375 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(28,4)'>1390 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(28,7)'>1250 &#8381;</td>
+<td class='best' onclick='add(28,8)'>1100 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td colspan='12' style='background:#eef4ef;font-weight:700'>Кровля и фасад</td></tr>
+<tr><td>Профнастил С8 (м2)</td><td>м²</td>
+<td class='best' onclick='add(29,0)'>510 &#8381;</td>
+<td class='prc' onclick='add(29,1)'>580 &#8381;</td>
+<td class='prc' onclick='add(29,2)'>515 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(29,8)'>530 &#8381;</td>
+<td class='prc' onclick='add(29,9)'>605 &#8381;</td>
+</tr>
+<tr><td>Металлочерепица (м2)</td><td>м²</td>
+<td class='prc' onclick='add(30,0)'>675 &#8381;</td>
+<td class='prc' onclick='add(30,1)'>765 &#8381;</td>
+<td class='prc' onclick='add(30,2)'>685 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(30,8)'>705 &#8381;</td>
+<td class='best' onclick='add(30,9)'>620 &#8381;</td>
+</tr>
+<tr><td>Шифер 8 волн (лист)</td><td>лист</td>
+<td class='prc' onclick='add(31,0)'>545 &#8381;</td>
+<td class='best' onclick='add(31,1)'>485 &#8381;</td>
+<td class='prc' onclick='add(31,2)'>550 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(31,8)'>565 &#8381;</td>
+<td class='prc' onclick='add(31,9)'>505 &#8381;</td>
+</tr>
+<tr><td>Ондулин (лист)</td><td>лист</td>
+<td class='prc' onclick='add(32,0)'>715 &#8381;</td>
+<td class='prc' onclick='add(32,1)'>640 &#8381;</td>
+<td class='best' onclick='add(32,2)'>565 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(32,8)'>580 &#8381;</td>
+<td class='prc' onclick='add(32,9)'>665 &#8381;</td>
+</tr>
+<tr><td>Софит перфорированный (м)</td><td>м</td>
+<td class='best' onclick='add(33,0)'>355 &#8381;</td>
+<td class='prc' onclick='add(33,1)'>405 &#8381;</td>
+<td class='prc' onclick='add(33,2)'>360 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(33,8)'>370 &#8381;</td>
+<td class='prc' onclick='add(33,9)'>420 &#8381;</td>
+</tr>
+<tr><td>Водосточная система (м)</td><td>м</td>
+<td class='prc' onclick='add(34,0)'>395 &#8381;</td>
+<td class='best' onclick='add(34,1)'>345 &#8381;</td>
+<td class='prc' onclick='add(34,2)'>400 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(34,8)'>410 &#8381;</td>
+<td class='prc' onclick='add(34,9)'>365 &#8381;</td>
+</tr>
+<tr><td colspan='12' style='background:#eef4ef;font-weight:700'>Сухие смеси и отделка</td></tr>
+<tr><td>Гипсокартон 12,5 мм (лист)</td><td>лист</td>
+<td class='prc' onclick='add(35,0)'>605 &#8381;</td>
+<td class='best' onclick='add(35,1)'>540 &#8381;</td>
+<td class='prc' onclick='add(35,2)'>610 &#8381;</td>
+<td class='prc' onclick='add(35,3)'>545 &#8381;</td>
+<td class='prc' onclick='add(35,4)'>615 &#8381;</td>
+<td class='prc' onclick='add(35,5)'>550 &#8381;</td>
+<td class='prc' onclick='add(35,6)'>620 &#8381;</td>
+<td class='prc' onclick='add(35,7)'>555 &#8381;</td>
+<td class='prc' onclick='add(35,8)'>625 &#8381;</td>
+<td class='prc' onclick='add(35,9)'>560 &#8381;</td>
+</tr>
+<tr><td>Профиль ПН 50х40 (шт)</td><td>шт</td>
+<td class='best' onclick='add(36,0)'>85 &#8381;</td>
+<td class='prc' onclick='add(36,1)'>100 &#8381;</td>
+<td class='best' onclick='add(36,2)'>85 &#8381;</td>
+<td class='prc' onclick='add(36,3)'>100 &#8381;</td>
+<td class='best' onclick='add(36,4)'>85 &#8381;</td>
+<td class='prc' onclick='add(36,5)'>100 &#8381;</td>
+<td class='prc' onclick='add(36,6)'>90 &#8381;</td>
+<td class='prc' onclick='add(36,7)'>100 &#8381;</td>
+<td class='prc' onclick='add(36,8)'>90 &#8381;</td>
+<td class='prc' onclick='add(36,9)'>100 &#8381;</td>
+</tr>
+<tr><td>Профиль ПС 50х50 (шт)</td><td>шт</td>
+<td class='prc' onclick='add(37,0)'>115 &#8381;</td>
+<td class='prc' onclick='add(37,1)'>130 &#8381;</td>
+<td class='prc' onclick='add(37,2)'>120 &#8381;</td>
+<td class='prc' onclick='add(37,3)'>135 &#8381;</td>
+<td class='prc' onclick='add(37,4)'>120 &#8381;</td>
+<td class='prc' onclick='add(37,5)'>135 &#8381;</td>
+<td class='prc' onclick='add(37,6)'>120 &#8381;</td>
+<td class='best' onclick='add(37,7)'>105 &#8381;</td>
+<td class='prc' onclick='add(37,8)'>120 &#8381;</td>
+<td class='best' onclick='add(37,9)'>105 &#8381;</td>
+</tr>
+<tr><td>Штукатурка гипсовая (30 кг)</td><td>меш.</td>
+<td class='prc' onclick='add(38,0)'>560 &#8381;</td>
+<td class='best' onclick='add(38,1)'>495 &#8381;</td>
+<td class='prc' onclick='add(38,2)'>565 &#8381;</td>
+<td class='prc' onclick='add(38,3)'>500 &#8381;</td>
+<td class='prc' onclick='add(38,4)'>570 &#8381;</td>
+<td class='prc' onclick='add(38,5)'>510 &#8381;</td>
+<td class='prc' onclick='add(38,6)'>580 &#8381;</td>
+<td class='prc' onclick='add(38,7)'>515 &#8381;</td>
+<td class='prc' onclick='add(38,8)'>585 &#8381;</td>
+<td class='prc' onclick='add(38,9)'>520 &#8381;</td>
+</tr>
+<tr><td>Шпаклёвка финишная (20 кг)</td><td>вед.</td>
+<td class='prc' onclick='add(39,0)'>865 &#8381;</td>
+<td class='prc' onclick='add(39,1)'>770 &#8381;</td>
+<td class='prc' onclick='add(39,2)'>875 &#8381;</td>
+<td class='prc' onclick='add(39,3)'>780 &#8381;</td>
+<td class='best' onclick='add(39,4)'>685 &#8381;</td>
+<td class='prc' onclick='add(39,5)'>790 &#8381;</td>
+<td class='prc' onclick='add(39,6)'>695 &#8381;</td>
+<td class='prc' onclick='add(39,7)'>795 &#8381;</td>
+<td class='prc' onclick='add(39,8)'>700 &#8381;</td>
+<td class='prc' onclick='add(39,9)'>805 &#8381;</td>
+</tr>
+<tr><td>Грунтовка глубокого проникновения (10 л)</td><td>кан.</td>
+<td class='best' onclick='add(40,0)'>790 &#8381;</td>
+<td class='prc' onclick='add(40,1)'>900 &#8381;</td>
+<td class='prc' onclick='add(40,2)'>800 &#8381;</td>
+<td class='prc' onclick='add(40,3)'>910 &#8381;</td>
+<td class='prc' onclick='add(40,4)'>810 &#8381;</td>
+<td class='prc' onclick='add(40,5)'>920 &#8381;</td>
+<td class='prc' onclick='add(40,6)'>815 &#8381;</td>
+<td class='prc' onclick='add(40,7)'>925 &#8381;</td>
+<td class='prc' onclick='add(40,8)'>825 &#8381;</td>
+<td class='prc' onclick='add(40,9)'>935 &#8381;</td>
+</tr>
+<tr><td>Плитка керамическая 30х60 (м2)</td><td>м²</td>
+<td class='prc' onclick='add(41,0)'>1100 &#8381;</td>
+<td class='best' onclick='add(41,1)'>970 &#8381;</td>
+<td class='prc' onclick='add(41,2)'>1110 &#8381;</td>
+<td class='prc' onclick='add(41,3)'>980 &#8381;</td>
+<td class='prc' onclick='add(41,4)'>1120 &#8381;</td>
+<td class='prc' onclick='add(41,5)'>990 &#8381;</td>
+<td class='prc' onclick='add(41,6)'>1135 &#8381;</td>
+<td class='prc' onclick='add(41,7)'>1000 &#8381;</td>
+<td class='prc' onclick='add(41,8)'>1145 &#8381;</td>
+<td class='prc' onclick='add(41,9)'>1010 &#8381;</td>
+</tr>
+<tr><td>Ламинат 32 класс (м2)</td><td>м²</td>
+<td class='prc' onclick='add(42,0)'>1340 &#8381;</td>
+<td class='best' onclick='add(42,1)'>1190 &#8381;</td>
+<td class='prc' onclick='add(42,2)'>1350 &#8381;</td>
+<td class='prc' onclick='add(42,3)'>1200 &#8381;</td>
+<td class='prc' onclick='add(42,4)'>1360 &#8381;</td>
+<td class='prc' onclick='add(42,5)'>1210 &#8381;</td>
+<td class='prc' onclick='add(42,6)'>1375 &#8381;</td>
+<td class='prc' onclick='add(42,7)'>1225 &#8381;</td>
+<td class='prc' onclick='add(42,8)'>1390 &#8381;</td>
+<td class='prc' onclick='add(42,9)'>1240 &#8381;</td>
+</tr>
+<tr><td>Краска интерьерная (10 л)</td><td>вед.</td>
+<td class='best' onclick='add(43,0)'>2135 &#8381;</td>
+<td class='prc' onclick='add(43,1)'>2450 &#8381;</td>
+<td class='prc' onclick='add(43,2)'>2160 &#8381;</td>
+<td class='prc' onclick='add(43,3)'>2470 &#8381;</td>
+<td class='prc' onclick='add(43,4)'>2185 &#8381;</td>
+<td class='prc' onclick='add(43,5)'>2495 &#8381;</td>
+<td class='prc' onclick='add(43,6)'>2210 &#8381;</td>
+<td class='prc' onclick='add(43,7)'>2520 &#8381;</td>
+<td class='prc' onclick='add(43,8)'>2230 &#8381;</td>
+<td class='prc' onclick='add(43,9)'>2545 &#8381;</td>
+</tr>
+<tr><td>Потолочный плинтус (м)</td><td>м</td>
+<td class='prc' onclick='add(44,0)'>105 &#8381;</td>
+<td class='prc' onclick='add(44,1)'>120 &#8381;</td>
+<td class='prc' onclick='add(44,2)'>105 &#8381;</td>
+<td class='prc' onclick='add(44,3)'>120 &#8381;</td>
+<td class='prc' onclick='add(44,4)'>110 &#8381;</td>
+<td class='prc' onclick='add(44,5)'>120 &#8381;</td>
+<td class='prc' onclick='add(44,6)'>110 &#8381;</td>
+<td class='prc' onclick='add(44,7)'>125 &#8381;</td>
+<td class='prc' onclick='add(44,8)'>110 &#8381;</td>
+<td class='best' onclick='add(44,9)'>95 &#8381;</td>
+</tr>
+<tr><td colspan='12' style='background:#eef4ef;font-weight:700'>Крепёж</td></tr>
+<tr><td>Саморез 3,5х35 (уп 1000)</td><td>уп.</td>
+<td class='prc' onclick='add(45,0)'>535 &#8381;</td>
+<td class='best' onclick='add(45,1)'>475 &#8381;</td>
+<td class='prc' onclick='add(45,2)'>540 &#8381;</td>
+<td class='prc' onclick='add(45,3)'>480 &#8381;</td>
+<td class='prc' onclick='add(45,4)'>545 &#8381;</td>
+<td class='prc' onclick='add(45,5)'>485 &#8381;</td>
+<td class='prc' onclick='add(45,6)'>550 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(45,8)'>555 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Гвозди 90 мм (кг)</td><td>кг</td>
+<td class='prc' onclick='add(46,0)'>200 &#8381;</td>
+<td class='prc' onclick='add(46,1)'>175 &#8381;</td>
+<td class='prc' onclick='add(46,2)'>200 &#8381;</td>
+<td class='prc' onclick='add(46,3)'>180 &#8381;</td>
+<td class='prc' onclick='add(46,4)'>200 &#8381;</td>
+<td class='prc' onclick='add(46,5)'>180 &#8381;</td>
+<td class='best' onclick='add(46,6)'>160 &#8381;</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(46,8)'>160 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Дюбель-гвоздь 6х60 (уп 100)</td><td>уп.</td>
+<td class='best' onclick='add(47,0)'>240 &#8381;</td>
+<td class='prc' onclick='add(47,1)'>275 &#8381;</td>
+<td class='best' onclick='add(47,2)'>240 &#8381;</td>
+<td class='prc' onclick='add(47,3)'>275 &#8381;</td>
+<td class='prc' onclick='add(47,4)'>245 &#8381;</td>
+<td class='prc' onclick='add(47,5)'>280 &#8381;</td>
+<td class='prc' onclick='add(47,6)'>245 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(47,8)'>250 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Анкер 10х100 (шт)</td><td>шт</td>
+<td class='prc' onclick='add(48,0)'>45 &#8381;</td>
+<td class='prc' onclick='add(48,1)'>50 &#8381;</td>
+<td class='prc' onclick='add(48,2)'>45 &#8381;</td>
+<td class='best' onclick='add(48,3)'>40 &#8381;</td>
+<td class='prc' onclick='add(48,4)'>45 &#8381;</td>
+<td class='best' onclick='add(48,5)'>40 &#8381;</td>
+<td class='prc' onclick='add(48,6)'>45 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(48,8)'>45 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Уголок крепёжный 60х60 (шт)</td><td>шт</td>
+<td class='best' onclick='add(49,0)'>35 &#8381;</td>
+<td class='best' onclick='add(49,1)'>35 &#8381;</td>
+<td class='best' onclick='add(49,2)'>35 &#8381;</td>
+<td class='best' onclick='add(49,3)'>35 &#8381;</td>
+<td class='prc' onclick='add(49,4)'>40 &#8381;</td>
+<td class='best' onclick='add(49,5)'>35 &#8381;</td>
+<td class='prc' onclick='add(49,6)'>40 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(49,8)'>40 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Проволока вязальная (кг)</td><td>кг</td>
+<td class='best' onclick='add(50,0)'>165 &#8381;</td>
+<td class='prc' onclick='add(50,1)'>190 &#8381;</td>
+<td class='prc' onclick='add(50,2)'>170 &#8381;</td>
+<td class='prc' onclick='add(50,3)'>195 &#8381;</td>
+<td class='prc' onclick='add(50,4)'>170 &#8381;</td>
+<td class='prc' onclick='add(50,5)'>195 &#8381;</td>
+<td class='prc' onclick='add(50,6)'>175 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(50,8)'>175 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Арматура А500С 12 мм (м)</td><td>м</td>
+<td class='best' onclick='add(51,0)'>90 &#8381;</td>
+<td class='prc' onclick='add(51,1)'>105 &#8381;</td>
+<td class='best' onclick='add(51,2)'>90 &#8381;</td>
+<td class='prc' onclick='add(51,3)'>105 &#8381;</td>
+<td class='best' onclick='add(51,4)'>90 &#8381;</td>
+<td class='prc' onclick='add(51,5)'>105 &#8381;</td>
+<td class='prc' onclick='add(51,6)'>95 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(51,8)'>95 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Сетка сварная 100х100 (м2)</td><td>м²</td>
+<td class='prc' onclick='add(52,0)'>265 &#8381;</td>
+<td class='best' onclick='add(52,1)'>235 &#8381;</td>
+<td class='prc' onclick='add(52,2)'>270 &#8381;</td>
+<td class='best' onclick='add(52,3)'>235 &#8381;</td>
+<td class='prc' onclick='add(52,4)'>270 &#8381;</td>
+<td class='prc' onclick='add(52,5)'>240 &#8381;</td>
+<td class='prc' onclick='add(52,6)'>275 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(52,8)'>275 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Хомут для труб (шт)</td><td>шт</td>
+<td class='prc' onclick='add(53,0)'>25 &#8381;</td>
+<td class='prc' onclick='add(53,1)'>25 &#8381;</td>
+<td class='prc' onclick='add(53,2)'>30 &#8381;</td>
+<td class='prc' onclick='add(53,3)'>25 &#8381;</td>
+<td class='prc' onclick='add(53,4)'>30 &#8381;</td>
+<td class='prc' onclick='add(53,5)'>25 &#8381;</td>
+<td class='prc' onclick='add(53,6)'>30 &#8381;</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(53,8)'>20 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td colspan='12' style='background:#eef4ef;font-weight:700'>Инструмент и сад</td></tr>
+<tr><td>Перфоратор 800 Вт (шт)</td><td>шт</td>
+<td class='best' onclick='add(54,0)'>6280 &#8381;</td>
+<td class='prc' onclick='add(54,1)'>7175 &#8381;</td>
+<td class='prc' onclick='add(54,2)'>6350 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(54,6)'>6485 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(54,8)'>6555 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Шуруповёрт 18 В (шт)</td><td>шт</td>
+<td class='best' onclick='add(55,0)'>7740 &#8381;</td>
+<td class='prc' onclick='add(55,1)'>8770 &#8381;</td>
+<td class='prc' onclick='add(55,2)'>7820 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(55,6)'>7980 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(55,8)'>8060 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>УШМ 125 мм (шт)</td><td>шт</td>
+<td class='prc' onclick='add(56,0)'>5145 &#8381;</td>
+<td class='best' onclick='add(56,1)'>4555 &#8381;</td>
+<td class='prc' onclick='add(56,2)'>5195 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(56,6)'>5290 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(56,8)'>5340 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Лобзик (шт)</td><td>шт</td>
+<td class='prc' onclick='add(57,0)'>5150 &#8381;</td>
+<td class='prc' onclick='add(57,1)'>4600 &#8381;</td>
+<td class='best' onclick='add(57,2)'>4050 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(57,6)'>4140 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(57,8)'>4185 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Пила циркулярная (шт)</td><td>шт</td>
+<td class='best' onclick='add(58,0)'>7990 &#8381;</td>
+<td class='prc' onclick='add(58,1)'>9095 &#8381;</td>
+<td class='prc' onclick='add(58,2)'>8075 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(58,6)'>8245 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(58,8)'>8330 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Стремянка 3 ступени (шт)</td><td>шт</td>
+<td class='prc' onclick='add(59,0)'>3435 &#8381;</td>
+<td class='best' onclick='add(59,1)'>3025 &#8381;</td>
+<td class='prc' onclick='add(59,2)'>3470 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(59,6)'>3535 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(59,8)'>3570 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Тачка строительная (шт)</td><td>шт</td>
+<td class='prc' onclick='add(60,0)'>6370 &#8381;</td>
+<td class='best' onclick='add(60,1)'>5665 &#8381;</td>
+<td class='prc' onclick='add(60,2)'>6430 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(60,6)'>6550 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(60,8)'>6610 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Лопата штыковая (шт)</td><td>шт</td>
+<td class='best' onclick='add(61,0)'>765 &#8381;</td>
+<td class='prc' onclick='add(61,1)'>875 &#8381;</td>
+<td class='prc' onclick='add(61,2)'>775 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(61,6)'>790 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(61,8)'>800 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Краскопульт садовый (шт)</td><td>шт</td>
+<td class='best' onclick='add(62,0)'>1165 &#8381;</td>
+<td class='prc' onclick='add(62,1)'>1320 &#8381;</td>
+<td class='prc' onclick='add(62,2)'>1175 &#8381;</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(62,6)'>1200 &#8381;</td>
+<td class='muted'>—</td>
+<td class='prc' onclick='add(62,8)'>1210 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+</table></div>
+<div class='card' style='padding:0;overflow-x:auto' id='tbl1' style='display:none'><table>
+<tr><th style='min-width:150px'>Товар</th><th>Ед.</th>
+<th>Гидросистем</th>
+</tr>
+<tr><td colspan='3' style='background:#eef4ef;font-weight:700'>Смеси и вяжущие</td></tr>
+<tr><td>Цемент М500 (50 кг)</td><td>меш.</td>
+<td class='best' onclick='add(0,10)'>485 &#8381;</td>
+</tr>
+<tr><td>Цемент М400 (50 кг)</td><td>меш.</td>
+<td class='best' onclick='add(1,10)'>460 &#8381;</td>
+</tr>
+<tr><td>Гипс строительный (30 кг)</td><td>меш.</td>
+<td class='best' onclick='add(2,10)'>450 &#8381;</td>
+</tr>
+<tr><td>Песок карьерный (м3)</td><td>м³</td>
+<td class='best' onclick='add(3,10)'>845 &#8381;</td>
+</tr>
+<tr><td>Щебень гранитный 5-20 (м3)</td><td>м³</td>
+<td class='best' onclick='add(4,10)'>2495 &#8381;</td>
+</tr>
+<tr><td>ПГС (м3)</td><td>м³</td>
+<td class='best' onclick='add(5,10)'>1440 &#8381;</td>
+</tr>
+<tr><td colspan='3' style='background:#eef4ef;font-weight:700'>Кирпич и блоки</td></tr>
+<tr><td>Кирпич керамический полнотелый (шт)</td><td>шт</td>
+<td class='best' onclick='add(6,10)'>25 &#8381;</td>
+</tr>
+<tr><td>Кирпич облицовочный (шт)</td><td>шт</td>
+<td class='best' onclick='add(7,10)'>30 &#8381;</td>
+</tr>
+<tr><td>Блок газобетонный D500 (м3)</td><td>м³</td>
+<td class='best' onclick='add(8,10)'>5840 &#8381;</td>
+</tr>
+<tr><td>Блок керамзитобетонный (шт)</td><td>шт</td>
+<td class='best' onclick='add(9,10)'>120 &#8381;</td>
+</tr>
+<tr><td>Плитка тротуарная (м2)</td><td>м²</td>
+<td class='best' onclick='add(10,10)'>835 &#8381;</td>
+</tr>
+<tr><td colspan='3' style='background:#eef4ef;font-weight:700'>Пиломатериалы</td></tr>
+<tr><td>Доска обрезная 25х150 (м3)</td><td>м³</td>
+<td class='best' onclick='add(11,10)'>10925 &#8381;</td>
+</tr>
+<tr><td>Доска обрезная 50х150 (м3)</td><td>м³</td>
+<td class='best' onclick='add(12,10)'>13055 &#8381;</td>
+</tr>
+<tr><td>Брус 100х100 (м3)</td><td>м³</td>
+<td class='best' onclick='add(13,10)'>14715 &#8381;</td>
+</tr>
+<tr><td>Брус 150х150 (м3)</td><td>м³</td>
+<td class='best' onclick='add(14,10)'>13560 &#8381;</td>
+</tr>
+<tr><td>Вагонка сосна АВ (м2)</td><td>м²</td>
+<td class='best' onclick='add(15,10)'>470 &#8381;</td>
+</tr>
+<tr><td>Блок-хаус (м2)</td><td>м²</td>
+<td class='best' onclick='add(16,10)'>755 &#8381;</td>
+</tr>
+<tr><td>Евровагонка (м2)</td><td>м²</td>
+<td class='best' onclick='add(17,10)'>715 &#8381;</td>
+</tr>
+<tr><td>ОСП-3 9 мм (лист)</td><td>лист</td>
+<td class='best' onclick='add(18,10)'>985 &#8381;</td>
+</tr>
+<tr><td>Фанера ФК 18 мм (лист)</td><td>лист</td>
+<td class='best' onclick='add(19,10)'>1920 &#8381;</td>
+</tr>
+<tr><td>Рейка 20х40 (м)</td><td>м</td>
+<td class='best' onclick='add(20,10)'>60 &#8381;</td>
+</tr>
+<tr><td>Доска пола 36 мм (м2)</td><td>м²</td>
+<td class='best' onclick='add(21,10)'>880 &#8381;</td>
+</tr>
+<tr><td>Брусок строганый (м)</td><td>м</td>
+<td class='best' onclick='add(22,10)'>70 &#8381;</td>
+</tr>
+<tr><td colspan='3' style='background:#eef4ef;font-weight:700'>Сухие смеси и отделка</td></tr>
+<tr><td>Гипсокартон 12,5 мм (лист)</td><td>лист</td>
+<td class='best' onclick='add(35,10)'>495 &#8381;</td>
+</tr>
+<tr><td>Профиль ПН 50х40 (шт)</td><td>шт</td>
+<td class='best' onclick='add(36,10)'>90 &#8381;</td>
+</tr>
+<tr><td>Профиль ПС 50х50 (шт)</td><td>шт</td>
+<td class='best' onclick='add(37,10)'>120 &#8381;</td>
+</tr>
+<tr><td>Штукатурка гипсовая (30 кг)</td><td>меш.</td>
+<td class='best' onclick='add(38,10)'>590 &#8381;</td>
+</tr>
+<tr><td>Шпаклёвка финишная (20 кг)</td><td>вед.</td>
+<td class='best' onclick='add(39,10)'>710 &#8381;</td>
+</tr>
+<tr><td>Грунтовка глубокого проникновения (10 л)</td><td>кан.</td>
+<td class='best' onclick='add(40,10)'>835 &#8381;</td>
+</tr>
+<tr><td>Плитка керамическая 30х60 (м2)</td><td>м²</td>
+<td class='best' onclick='add(41,10)'>1155 &#8381;</td>
+</tr>
+<tr><td>Ламинат 32 класс (м2)</td><td>м²</td>
+<td class='best' onclick='add(42,10)'>1400 &#8381;</td>
+</tr>
+<tr><td>Краска интерьерная (10 л)</td><td>вед.</td>
+<td class='best' onclick='add(43,10)'>2255 &#8381;</td>
+</tr>
+<tr><td>Потолочный плинтус (м)</td><td>м</td>
+<td class='best' onclick='add(44,10)'>110 &#8381;</td>
+</tr>
+</table></div>
+<div class='card' style='padding:0;overflow-x:auto' id='tbl2' style='display:none'><table>
+<tr><th style='min-width:150px'>Товар</th><th>Ед.</th>
+<th>АвтоРегионСтрой</th>
+<th>Техстройматериалы</th>
+</tr>
+<tr><td colspan='4' style='background:#eef4ef;font-weight:700'>Смеси и вяжущие</td></tr>
+<tr><td>Цемент М500 (50 кг)</td><td>меш.</td>
+<td class='best' onclick='add(0,11)'>550 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Цемент М400 (50 кг)</td><td>меш.</td>
+<td class='best' onclick='add(1,11)'>405 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Гипс строительный (30 кг)</td><td>меш.</td>
+<td class='best' onclick='add(2,11)'>400 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Песок карьерный (м3)</td><td>м³</td>
+<td class='best' onclick='add(3,11)'>970 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>Щебень гранитный 5-20 (м3)</td><td>м³</td>
+<td class='best' onclick='add(4,11)'>2835 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td>ПГС (м3)</td><td>м³</td>
+<td class='best' onclick='add(5,11)'>1275 &#8381;</td>
+<td class='muted'>—</td>
+</tr>
+<tr><td colspan='4' style='background:#eef4ef;font-weight:700'>Кирпич и блоки</td></tr>
+<tr><td>Кирпич керамический полнотелый (шт)</td><td>шт</td>
+<td class='best' onclick='add(6,11)'>20 &#8381;</td>
+<td class='prc' onclick='add(6,12)'>25 &#8381;</td>
+</tr>
+<tr><td>Кирпич облицовочный (шт)</td><td>шт</td>
+<td class='prc' onclick='add(7,11)'>35 &#8381;</td>
+<td class='best' onclick='add(7,12)'>30 &#8381;</td>
+</tr>
+<tr><td>Блок газобетонный D500 (м3)</td><td>м³</td>
+<td class='prc' onclick='add(8,11)'>6610 &#8381;</td>
+<td class='best' onclick='add(8,12)'>5900 &#8381;</td>
+</tr>
+<tr><td>Блок керамзитобетонный (шт)</td><td>шт</td>
+<td class='best' onclick='add(9,11)'>110 &#8381;</td>
+<td class='prc' onclick='add(9,12)'>125 &#8381;</td>
+</tr>
+<tr><td>Плитка тротуарная (м2)</td><td>м²</td>
+<td class='prc' onclick='add(10,11)'>960 &#8381;</td>
+<td class='best' onclick='add(10,12)'>845 &#8381;</td>
+</tr>
+<tr><td colspan='4' style='background:#eef4ef;font-weight:700'>Кровля и фасад</td></tr>
+<tr><td>Профнастил С8 (м2)</td><td>м²</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(29,12)'>545 &#8381;</td>
+</tr>
+<tr><td>Металлочерепица (м2)</td><td>м²</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(30,12)'>720 &#8381;</td>
+</tr>
+<tr><td>Шифер 8 волн (лист)</td><td>лист</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(31,12)'>575 &#8381;</td>
+</tr>
+<tr><td>Ондулин (лист)</td><td>лист</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(32,12)'>595 &#8381;</td>
+</tr>
+<tr><td>Софит перфорированный (м)</td><td>м</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(33,12)'>380 &#8381;</td>
+</tr>
+<tr><td>Водосточная система (м)</td><td>м</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(34,12)'>415 &#8381;</td>
+</tr>
+<tr><td colspan='4' style='background:#eef4ef;font-weight:700'>Сухие смеси и отделка</td></tr>
+<tr><td>Гипсокартон 12,5 мм (лист)</td><td>лист</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(35,12)'>500 &#8381;</td>
+</tr>
+<tr><td>Профиль ПН 50х40 (шт)</td><td>шт</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(36,12)'>90 &#8381;</td>
+</tr>
+<tr><td>Профиль ПС 50х50 (шт)</td><td>шт</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(37,12)'>125 &#8381;</td>
+</tr>
+<tr><td>Штукатурка гипсовая (30 кг)</td><td>меш.</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(38,12)'>595 &#8381;</td>
+</tr>
+<tr><td>Шпаклёвка финишная (20 кг)</td><td>вед.</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(39,12)'>720 &#8381;</td>
+</tr>
+<tr><td>Грунтовка глубокого проникновения (10 л)</td><td>кан.</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(40,12)'>840 &#8381;</td>
+</tr>
+<tr><td>Плитка керамическая 30х60 (м2)</td><td>м²</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(41,12)'>1165 &#8381;</td>
+</tr>
+<tr><td>Ламинат 32 класс (м2)</td><td>м²</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(42,12)'>1100 &#8381;</td>
+</tr>
+<tr><td>Краска интерьерная (10 л)</td><td>вед.</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(43,12)'>2280 &#8381;</td>
+</tr>
+<tr><td>Потолочный плинтус (м)</td><td>м</td>
+<td class='muted'>—</td>
+<td class='best' onclick='add(44,12)'>110 &#8381;</td>
+</tr>
+</table></div>
+<div class='card' style='padding:0;overflow-x:auto' id='tbl3' style='display:none'><table>
+<tr><th style='min-width:150px'>Товар</th><th>Ед.</th>
+<th>Агрострой</th>
+</tr>
+<tr><td colspan='3' style='background:#eef4ef;font-weight:700'>Смеси и вяжущие</td></tr>
+<tr><td>Цемент М500 (50 кг)</td><td>меш.</td>
+<td class='best' onclick='add(0,13)'>555 &#8381;</td>
+</tr>
+<tr><td>Цемент М400 (50 кг)</td><td>меш.</td>
+<td class='best' onclick='add(1,13)'>410 &#8381;</td>
+</tr>
+<tr><td>Гипс строительный (30 кг)</td><td>меш.</td>
+<td class='best' onclick='add(2,13)'>405 &#8381;</td>
+</tr>
+<tr><td>Песок карьерный (м3)</td><td>м³</td>
+<td class='best' onclick='add(3,13)'>980 &#8381;</td>
+</tr>
+<tr><td>Щебень гранитный 5-20 (м3)</td><td>м³</td>
+<td class='best' onclick='add(4,13)'>2860 &#8381;</td>
+</tr>
+<tr><td>ПГС (м3)</td><td>м³</td>
+<td class='best' onclick='add(5,13)'>1290 &#8381;</td>
+</tr>
+<tr><td colspan='3' style='background:#eef4ef;font-weight:700'>Пиломатериалы</td></tr>
+<tr><td>Доска обрезная 25х150 (м3)</td><td>м³</td>
+<td class='best' onclick='add(11,13)'>12535 &#8381;</td>
+</tr>
+<tr><td>Доска обрезная 50х150 (м3)</td><td>м³</td>
+<td class='best' onclick='add(12,13)'>11650 &#8381;</td>
+</tr>
+<tr><td>Брус 100х100 (м3)</td><td>м³</td>
+<td class='best' onclick='add(13,13)'>13230 &#8381;</td>
+</tr>
+<tr><td>Брус 150х150 (м3)</td><td>м³</td>
+<td class='best' onclick='add(14,13)'>15645 &#8381;</td>
+</tr>
+<tr><td>Вагонка сосна АВ (м2)</td><td>м²</td>
+<td class='best' onclick='add(15,13)'>540 &#8381;</td>
+</tr>
+<tr><td>Блок-хаус (м2)</td><td>м²</td>
+<td class='best' onclick='add(16,13)'>675 &#8381;</td>
+</tr>
+<tr><td>Евровагонка (м2)</td><td>м²</td>
+<td class='best' onclick='add(17,13)'>645 &#8381;</td>
+</tr>
+<tr><td>ОСП-3 9 мм (лист)</td><td>лист</td>
+<td class='best' onclick='add(18,13)'>1135 &#8381;</td>
+</tr>
+<tr><td>Фанера ФК 18 мм (лист)</td><td>лист</td>
+<td class='best' onclick='add(19,13)'>1710 &#8381;</td>
+</tr>
+<tr><td>Рейка 20х40 (м)</td><td>м</td>
+<td class='best' onclick='add(20,13)'>55 &#8381;</td>
+</tr>
+<tr><td>Доска пола 36 мм (м2)</td><td>м²</td>
+<td class='best' onclick='add(21,13)'>1020 &#8381;</td>
+</tr>
+<tr><td>Брусок строганый (м)</td><td>м</td>
+<td class='best' onclick='add(22,13)'>80 &#8381;</td>
+</tr>
+<tr><td colspan='3' style='background:#eef4ef;font-weight:700'>Сухие смеси и отделка</td></tr>
+<tr><td>Гипсокартон 12,5 мм (лист)</td><td>лист</td>
+<td class='best' onclick='add(35,13)'>570 &#8381;</td>
+</tr>
+<tr><td>Профиль ПН 50х40 (шт)</td><td>шт</td>
+<td class='best' onclick='add(36,13)'>105 &#8381;</td>
+</tr>
+<tr><td>Профиль ПС 50х50 (шт)</td><td>шт</td>
+<td class='best' onclick='add(37,13)'>110 &#8381;</td>
+</tr>
+<tr><td>Штукатурка гипсовая (30 кг)</td><td>меш.</td>
+<td class='best' onclick='add(38,13)'>530 &#8381;</td>
+</tr>
+<tr><td>Шпаклёвка финишная (20 кг)</td><td>вед.</td>
+<td class='best' onclick='add(39,13)'>820 &#8381;</td>
+</tr>
+<tr><td>Грунтовка глубокого проникновения (10 л)</td><td>кан.</td>
+<td class='best' onclick='add(40,13)'>950 &#8381;</td>
+</tr>
+<tr><td>Плитка керамическая 30х60 (м2)</td><td>м²</td>
+<td class='best' onclick='add(41,13)'>1035 &#8381;</td>
+</tr>
+<tr><td>Ламинат 32 класс (м2)</td><td>м²</td>
+<td class='best' onclick='add(42,13)'>1260 &#8381;</td>
+</tr>
+<tr><td>Краска интерьерная (10 л)</td><td>вед.</td>
+<td class='best' onclick='add(43,13)'>2590 &#8381;</td>
+</tr>
+<tr><td>Потолочный плинтус (м)</td><td>м</td>
+<td class='best' onclick='add(44,13)'>100 &#8381;</td>
+</tr>
+</table></div>
+</section>
+<section id='s1'><div class='card'><h2>Корзина</h2><div id='cartBox'></div>
+<div style='margin-top:10px'><button class='act' onclick='order()'>Оформить заказ</button>
+<button class='act ghost' onclick='window.print()'>Печать сметы</button>
+<button class='act ghost' onclick='clr()'>Очистить</button></div>
+<div id='orderBox' style='margin-top:10px'></div></div></section>
+<section id='s2'><div class='card'><h2>Расчёт материалов</h2>
+<label>Тип расчёта</label><select id='calType' onchange='drawCalc()'><option>Стяжка пола</option><option>Штукатурка стен</option><option>Утеплитель (плиты)</option><option>Вагонка</option></select>
+<div class='row'><div><label>Площадь, м²</label><input id='calA' type='number' value='20' oninput='drawCalc()'></div>
+<div><label>Толщина, мм</label><input id='calT' type='number' value='50' oninput='drawCalc()'></div></div>
+<div id='calcOut' style='margin-top:10px'></div>
+<button class='act' onclick='calAdd()'>Добавить всё по лучшим ценам</button>
+<p class='muted'>Расход усреднённый; на практике закладывайте запас 5-10%.</p></div></section>
+<section id='s3'><div class='card store'><h3>Лесоторговая база <span class='muted'>· Орёл</span></h3>
+<p class='muted'>ул. Городская, 70 · ежедневно 08:00-20:00</p><p>Широкий ассортимент: смеси, крепёж, инструмент, садовая техника. Доставка по городу и области</p><p>
+<a class='act' href='tel:+74862714801'>Позвонить</a>
+<span class='muted'>+74862714801</span>
+</p></div>
+<div class='card store'><h3>Русский лес <span class='muted'>· Орёл</span></h3>
+<p class='muted'>ул. Цветаева, 1Б · пн-пт 09:00-18:00, сб 09:00-15:00</p><p>Пиломатериалы и стройматериалы</p><p>
+<a class='act' href='tel:+79300633312'>Позвонить</a>
+<a class='act wa' href='https://wa.me/79300633312'>WhatsApp</a>
+<span class='muted'>+79300633312</span>
+</p></div>
+<div class='card store'><h3>База57 <span class='muted'>· Орёл</span></h3>
+<p class='muted'>ул. Скульптурная, 2а · пн-пт 09:00-18:00, сб 09:00-17:00</p><p>Стройматериалы, инструмент, крепёж, товары для дома и дачи</p><p>
+<a class='act' href='tel:+79107486057'>Позвонить</a>
+<span class='muted'>+79107486057</span>
+</p></div>
+<div class='card store'><h3>Стройкомплект <span class='muted'>· Орёл</span></h3>
+<p class='muted'>ул. Базовая, 9 · пн-пт 09:00-17:00</p><p>Лакокрасочные материалы и сухие смеси</p><p>
+<a class='act' href='tel:+79307703800'>Позвонить</a>
+<span class='muted'>+79307703800</span>
+</p></div>
+<div class='card store'><h3>Стройавангард <span class='muted'>· Орёл</span></h3>
+<p class='muted'>ул. Комсомольская, 176 · ежедневно 08:30-20:00</p><p>Оптовые поставки, теплоизоляционные материалы</p><p>
+<a class='act' href='tel:+74862752898'>Позвонить</a>
+<span class='muted'>+74862752898</span>
+</p></div>
+<div class='card store'><h3>Универсал <span class='muted'>· Орёл</span></h3>
+<p class='muted'>Наугорское шоссе, 19, стр. 1 · пн-сб 08:30-19:00, вс 08:30-18:00</p><p>Евровагонка, блок-хаус, гипсокартон, металлопрофиль, OSB</p><p>
+<a class='act' href='tel:+74862510038'>Позвонить</a>
+<span class='muted'>+74862510038</span>
+</p></div>
+<div class='card store'><h3>База стройхозтоваров <span class='muted'>· Орёл</span></h3>
+<p class='muted'>Лужковский переулок, 7 · пн-пт 09:00-18:00, сб 09:00-17:00</p><p>Крепёж, садовый инвентарь, хозтовары</p><p>
+<span class='muted'>Телефон уточняется</span>
+</p></div>
+<div class='card store'><h3>Изорок <span class='muted'>· Орёл</span></h3>
+<p class='muted'>ул. Михалицына, 72 · пн-пт 08:30-17:00, сб 09:00-15:00, вс 09:00-14:00</p><p>Теплоизоляционные материалы и фасадные системы</p><p>
+<span class='muted'>Телефон уточняется</span>
+</p></div>
+<div class='card store'><h3>Строй старт <span class='muted'>· Орёл</span></h3>
+<p class='muted'>ул. Тургенева, 45 · ежедневно 08:00-20:00</p><p>Стройматериалы, сантехника, инструмент</p><p>
+<span class='muted'>Телефон уточняется</span>
+</p></div>
+<div class='card store'><h3>MelHouse <span class='muted'>· Орёл</span></h3>
+<p class='muted'>ул. Раздольная, 26 · пн-пт 09:00-19:00, сб 10:00-17:00</p><p>Кирпич, тротуарная плитка, кровельные материалы</p><p>
+<span class='muted'>Телефон уточняется</span>
+</p></div>
+<div class='card store'><h3>Гидросистем <span class='muted'>· Ливны</span></h3>
+<p class='muted'>ул. Машиностроительная, 6 · уточняйте по месту</p><p>Строительный рынок</p><p>
+<span class='muted'>Телефон уточняется</span>
+</p></div>
+<div class='card store'><h3>АвтоРегионСтрой <span class='muted'>· Мценск</span></h3>
+<p class='muted'>ул. Максима Горького, 1 · уточняйте по месту</p><p>Нерудные материалы</p><p>
+<span class='muted'>Телефон уточняется</span>
+</p></div>
+<div class='card store'><h3>Техстройматериалы <span class='muted'>· Мценск</span></h3>
+<p class='muted'>ул. Автомагистраль, 3Н · уточняйте по месту</p><p>Тротуарная плитка, стройматериалы</p><p>
+<span class='muted'>Телефон уточняется</span>
+</p></div>
+<div class='card store'><h3>Агрострой <span class='muted'>· Нарышкино</span></h3>
+<p class='muted'>пгт Нарышкино · уточняйте по месту</p><p>Стройматериалы оптом</p><p>
+<span class='muted'>Телефон уточняется</span>
+</p></div>
+</section><section id='s4'><div class='card'><h2>Доставка</h2>
+<p>Стоимость = подача базы + километраж × тариф. Если корзина набрана на сумму от порога базы и пункт в пределах 15 км — доставка у этой базы бесплатна.</p>
+<h3>Пункты (Орёл и район)</h3><table><tr><th>Пункт</th><th>Направление</th><th>Подача</th><th>Тариф</th></tr>
+<tr><td>Шилово</td><td>юго-запад</td><td>700 &#8381;</td><td>35 &#8381;/км</td></tr>
+<tr><td>Неполодь</td><td>север</td><td>700 &#8381;</td><td>35 &#8381;/км</td></tr>
+<tr><td>Лужки</td><td>восток</td><td>800 &#8381;</td><td>38 &#8381;/км</td></tr>
+<tr><td>Платоново</td><td>юг</td><td>800 &#8381;</td><td>38 &#8381;/км</td></tr>
+<tr><td>Орлик</td><td>северо-запад</td><td>750 &#8381;</td><td>35 &#8381;/км</td></tr>
+</table></div></section>
+<section id='s5'><div class='card'><h2>О сервисе</h2>
+<p>«СтройМаркет» — сравнение цен на стройматериалы у баз Орла, Ливнов, Мценска и Нарышкино. Мы не продаём: кнопка «Позвонить» связывает вас напрямую с базой.</p>
+<p class='muted'>Цены ориентировочные, перед закупкой уточняйте наличие и актуальную стоимость по телефону.</p></div></section>
+</div><footer>© СтройМаркет · Орёл и Орловская область · сравнение цен на стройматериалы</footer>
+<script>
+try{
+var DATA=[["Цемент М500 (50 кг)", 0, "меш", 520], ["Цемент М400 (50 кг)", 0, "меш", 460], ["Гипс строительный (30 кг)", 0, "меш", 420], ["Песок карьерный (м3)", 0, "м3", 950], ["Щебень гранитный 5-20 (м3)", 0, "м3", 2600], ["ПГС (м3)", 0, "м3", 1400], ["Кирпич керамический полнотелый (шт)", 1, "шт", 22], ["Кирпич облицовочный (шт)", 1, "шт", 34], ["Блок газобетонный D500 (м3)", 1, "м3", 5900], ["Блок керамзитобетонный (шт)", 1, "шт", 115], ["Плитка тротуарная (м2)", 1, "м2", 950], ["Доска обрезная 25х150 (м3)", 2, "м3", 11500], ["Доска обрезная 50х150 (м3)", 2, "м3", 12800], ["Брус 100х100 (м3)", 2, "м3", 13500], ["Брус 150х150 (м3)", 2, "м3", 14900], ["Вагонка сосна АВ (м2)", 2, "м2", 480], ["Блок-хаус (м2)", 2, "м2", 720], ["Евровагонка (м2)", 2, "м2", 640], ["ОСП-3 9 мм (лист)", 2, "лист", 1050], ["Фанера ФК 18 мм (лист)", 2, "лист", 1900], ["Рейка 20х40 (м)", 2, "м", 55], ["Доска пола 36 мм (м2)", 2, "м2", 980], ["Брусок строганый (м)", 2, "м", 70], ["Минвата 50 мм (м2)", 3, "м2", 145], ["Минвата 100 мм (м2)", 3, "м2", 290], ["Пенопласт ПСБ-С 25 (м2)", 3, "м2", 165], ["Пеноплэкс 50 мм (м2)", 3, "м2", 420], ["Эковата (меш 15 кг)", 3, "меш", 1350], ["Изовер (рулон)", 3, "рул", 1250], ["Профнастил С8 (м2)", 4, "м2", 560], ["Металлочерепица (м2)", 4, "м2", 690], ["Шифер 8 волн (лист)", 4, "лист", 520], ["Ондулин (лист)", 4, "лист", 640], ["Софит перфорированный (м)", 4, "м", 380], ["Водосточная система (м)", 4, "м", 390], ["Гипсокартон 12,5 мм (лист)", 5, "лист", 560], ["Профиль ПН 50х40 (шт)", 5, "шт", 95], ["Профиль ПС 50х50 (шт)", 5, "шт", 120], ["Штукатурка гипсовая (30 кг)", 5, "меш", 540], ["Шпаклёвка финишная (20 кг)", 5, "вед", 780], ["Грунтовка глубокого проникновения (10 л)", 5, "канистра", 850], ["Плитка керамическая 30х60 (м2)", 5, "м2", 1100], ["Ламинат 32 класс (м2)", 5, "м2", 1250], ["Краска интерьерная (10 л)", 5, "вед", 2400], ["Потолочный плинтус (м)", 5, "м", 110], ["Саморез 3,5х35 (уп 1000)", 6, "уп", 520], ["Гвозди 90 мм (кг)", 6, "кг", 180], ["Дюбель-гвоздь 6х60 (уп 100)", 6, "уп", 260], ["Анкер 10х100 (шт)", 6, "шт", 45], ["Уголок крепёжный 60х60 (шт)", 6, "шт", 35], ["Проволока вязальная (кг)", 6, "кг", 190], ["Арматура А500С 12 мм (м)", 6, "м", 95], ["Сетка сварная 100х100 (м2)", 6, "м2", 260], ["Хомут для труб (шт)", 6, "шт", 25], ["Перфоратор 800 Вт (шт)", 7, "шт", 6900], ["Шуруповёрт 18 В (шт)", 7, "шт", 7900], ["УШМ 125 мм (шт)", 7, "шт", 4900], ["Лобзик (шт)", 7, "шт", 4600], ["Пила циркулярная (шт)", 7, "шт", 8500], ["Стремянка 3 ступени (шт)", 7, "шт", 3400], ["Тачка строительная (шт)", 7, "шт", 5900], ["Лопата штыковая (шт)", 7, "шт", 850], ["Краскопульт садовый (шт)", 7, "шт", 1200]];
+var STORES=[["Орёл", "Лесоторговая база", "ул. Городская, 70", "+74862714801", "ежедневно 08:00-20:00", "Широкий ассортимент: смеси, крепёж, инструмент, садовая техника. Доставка по городу и области"], ["Орёл", "Русский лес", "ул. Цветаева, 1Б", "+79300633312", "пн-пт 09:00-18:00, сб 09:00-15:00", "Пиломатериалы и стройматериалы"], ["Орёл", "База57", "ул. Скульптурная, 2а", "+79107486057", "пн-пт 09:00-18:00, сб 09:00-17:00", "Стройматериалы, инструмент, крепёж, товары для дома и дачи"], ["Орёл", "Стройкомплект", "ул. Базовая, 9", "+79307703800", "пн-пт 09:00-17:00", "Лакокрасочные материалы и сухие смеси"], ["Орёл", "Стройавангард", "ул. Комсомольская, 176", "+74862752898", "ежедневно 08:30-20:00", "Оптовые поставки, теплоизоляционные материалы"], ["Орёл", "Универсал", "Наугорское шоссе, 19, стр. 1", "+74862510038", "пн-сб 08:30-19:00, вс 08:30-18:00", "Евровагонка, блок-хаус, гипсокартон, металлопрофиль, OSB"], ["Орёл", "База стройхозтоваров", "Лужковский переулок, 7", null, "пн-пт 09:00-18:00, сб 09:00-17:00", "Крепёж, садовый инвентарь, хозтовары"], ["Орёл", "Изорок", "ул. Михалицына, 72", null, "пн-пт 08:30-17:00, сб 09:00-15:00, вс 09:00-14:00", "Теплоизоляционные материалы и фасадные системы"], ["Орёл", "Строй старт", "ул. Тургенева, 45", null, "ежедневно 08:00-20:00", "Стройматериалы, сантехника, инструмент"], ["Орёл", "MelHouse", "ул. Раздольная, 26", null, "пн-пт 09:00-19:00, сб 10:00-17:00", "Кирпич, тротуарная плитка, кровельные материалы"], ["Ливны", "Гидросистем", "ул. Машиностроительная, 6", null, "уточняйте по месту", "Строительный рынок"], ["Мценск", "АвтоРегионСтрой", "ул. Максима Горького, 1", null, "уточняйте по месту", "Нерудные материалы"], ["Мценск", "Техстройматериалы", "ул. Автомагистраль, 3Н", null, "уточняйте по месту", "Тротуарная плитка, стройматериалы"], ["Нарышкино", "Агрострой", "пгт Нарышкино", null, "уточняйте по месту", "Стройматериалы оптом"]];
+var FACTOR=[[460, 525, 465, 530, 470, 0, 0, 0, 480, 0, 485, 550, 0, 555], [435, 495, 440, 500, 445, 0, 0, 0, 455, 0, 460, 405, 0, 410], [430, 380, 435, 380, 435, 0, 0, 0, 445, 0, 450, 400, 0, 405], [1035, 920, 1045, 930, 1055, 0, 0, 0, 835, 0, 845, 970, 0, 980], [2365, 2705, 2390, 2730, 2420, 0, 0, 0, 2470, 0, 2495, 2835, 0, 2860], [1370, 1555, 1385, 1570, 1400, 0, 0, 0, 1430, 0, 1440, 1275, 0, 1290], [25, 20, 25, 0, 0, 0, 0, 0, 25, 20, 25, 20, 25, 0], [40, 35, 30, 0, 0, 0, 0, 0, 30, 35, 30, 35, 30, 0], [5545, 6315, 5605, 0, 0, 0, 0, 0, 5780, 6550, 5840, 6610, 5900, 0], [115, 100, 115, 0, 0, 0, 0, 0, 120, 105, 120, 110, 125, 0], [1025, 910, 1035, 0, 0, 0, 0, 0, 1065, 950, 835, 960, 845, 0], [10350, 11845, 10465, 0, 0, 12075, 0, 0, 10810, 0, 10925, 0, 0, 12535], [12415, 14080, 12545, 0, 0, 14335, 0, 0, 12930, 0, 13055, 0, 0, 11650], [14040, 12420, 14175, 0, 0, 12690, 0, 0, 14580, 0, 14715, 0, 0, 13230], [16540, 14750, 16690, 0, 0, 15050, 0, 0, 13410, 0, 13560, 0, 0, 15645], [445, 510, 450, 0, 0, 520, 0, 0, 465, 0, 470, 0, 0, 540], [720, 635, 725, 0, 0, 650, 0, 0, 750, 0, 755, 0, 0, 675], [685, 610, 690, 0, 0, 620, 0, 0, 710, 0, 715, 0, 0, 645], [935, 1070, 945, 0, 0, 1090, 0, 0, 975, 0, 985, 0, 0, 1135], [1825, 2070, 1845, 0, 0, 2110, 0, 0, 1900, 0, 1920, 0, 0, 1710], [55, 50, 55, 0, 0, 50, 0, 0, 60, 0, 60, 0, 0, 55], [1080, 960, 1090, 0, 0, 980, 0, 0, 870, 0, 880, 0, 0, 1020], [65, 75, 65, 0, 0, 75, 0, 0, 65, 0, 70, 0, 0, 80], [145, 160, 145, 0, 145, 0, 0, 130, 150, 0, 0, 0, 0, 0], [305, 275, 310, 0, 315, 0, 0, 280, 320, 0, 0, 0, 0, 0], [145, 165, 145, 0, 150, 0, 0, 170, 150, 0, 0, 0, 0, 0], [400, 455, 405, 0, 405, 0, 0, 465, 415, 0, 0, 0, 0, 0], [1375, 1215, 1390, 0, 1405, 0, 0, 1255, 1430, 0, 0, 0, 0, 0], [1360, 1210, 1375, 0, 1390, 0, 0, 1250, 1100, 0, 0, 0, 0, 0], [510, 580, 515, 0, 0, 0, 0, 0, 530, 605, 0, 0, 545, 0], [675, 765, 685, 0, 0, 0, 0, 0, 705, 620, 0, 0, 720, 0], [545, 485, 550, 0, 0, 0, 0, 0, 565, 505, 0, 0, 575, 0], [715, 640, 565, 0, 0, 0, 0, 0, 580, 665, 0, 0, 595, 0], [355, 405, 360, 0, 0, 0, 0, 0, 370, 420, 0, 0, 380, 0], [395, 345, 400, 0, 0, 0, 0, 0, 410, 365, 0, 0, 415, 0], [605, 540, 610, 545, 615, 550, 620, 555, 625, 560, 495, 0, 500, 570], [85, 100, 85, 100, 85, 100, 90, 100, 90, 100, 90, 0, 90, 105], [115, 130, 120, 135, 120, 135, 120, 105, 120, 105, 120, 0, 125, 110], [560, 495, 565, 500, 570, 510, 580, 515, 585, 520, 590, 0, 595, 530], [865, 770, 875, 780, 685, 790, 695, 795, 700, 805, 710, 0, 720, 820], [790, 900, 800, 910, 810, 920, 815, 925, 825, 935, 835, 0, 840, 950], [1100, 970, 1110, 980, 1120, 990, 1135, 1000, 1145, 1010, 1155, 0, 1165, 1035], [1340, 1190, 1350, 1200, 1360, 1210, 1375, 1225, 1390, 1240, 1400, 0, 1100, 1260], [2135, 2450, 2160, 2470, 2185, 2495, 2210, 2520, 2230, 2545, 2255, 0, 2280, 2590], [105, 120, 105, 120, 110, 120, 110, 125, 110, 95, 110, 0, 110, 100], [535, 475, 540, 480, 545, 485, 550, 0, 555, 0, 0, 0, 0, 0], [200, 175, 200, 180, 200, 180, 160, 0, 160, 0, 0, 0, 0, 0], [240, 275, 240, 275, 245, 280, 245, 0, 250, 0, 0, 0, 0, 0], [45, 50, 45, 40, 45, 40, 45, 0, 45, 0, 0, 0, 0, 0], [35, 35, 35, 35, 40, 35, 40, 0, 40, 0, 0, 0, 0, 0], [165, 190, 170, 195, 170, 195, 175, 0, 175, 0, 0, 0, 0, 0], [90, 105, 90, 105, 90, 105, 95, 0, 95, 0, 0, 0, 0, 0], [265, 235, 270, 235, 270, 240, 275, 0, 275, 0, 0, 0, 0, 0], [25, 25, 30, 25, 30, 25, 30, 0, 20, 0, 0, 0, 0, 0], [6280, 7175, 6350, 0, 0, 0, 6485, 0, 6555, 0, 0, 0, 0, 0], [7740, 8770, 7820, 0, 0, 0, 7980, 0, 8060, 0, 0, 0, 0, 0], [5145, 4555, 5195, 0, 0, 0, 5290, 0, 5340, 0, 0, 0, 0, 0], [5150, 4600, 4050, 0, 0, 0, 4140, 0, 4185, 0, 0, 0, 0, 0], [7990, 9095, 8075, 0, 0, 0, 8245, 0, 8330, 0, 0, 0, 0, 0], [3435, 3025, 3470, 0, 0, 0, 3535, 0, 3570, 0, 0, 0, 0, 0], [6370, 5665, 6430, 0, 0, 0, 6550, 0, 6610, 0, 0, 0, 0, 0], [765, 875, 775, 0, 0, 0, 790, 0, 800, 0, 0, 0, 0, 0], [1165, 1320, 1175, 0, 0, 0, 1200, 0, 1210, 0, 0, 0, 0, 0]];
+var CITIES=["Орёл", "Ливны", "Мценск", "Нарышкино"];
+var UNIT={"меш": "меш.", "кг": "кг", "м3": "м³", "шт": "шт", "м2": "м²", "лист": "лист", "м": "м", "рул": "рул.", "вед": "вед.", "уп": "уп.", "канистра": "кан."};
+var cart=[],curCity=CITIES[0],curCalc=[];
+function $(i){return document.getElementById(i)}
+function load(){try{var s=window.localStorage.getItem('sm_v3');if(s)cart=JSON.parse(s)||[]}catch(e){cart=[]}}
+function save(){try{window.localStorage.setItem('sm_v3',JSON.stringify(cart))}catch(e){}}
+function go(n){for(var i=0;i<6;i++){var s=$('s'+i),b=$('nb'+i);if(s)s.className=(i===n)?'on':'';if(b)b.className=(i===n)?'on':''}window.scrollTo(0,0)}
+function tg(){var b=document.body;if(b.className){b.className='';$('thIco').innerHTML='\u263D'}else{b.className='dark';$('thIco').innerHTML='\u2600'}}
+function setCity(){curCity=$('citySel').value;$('citySub').innerHTML=curCity;draw()}
+function draw(){var q='';try{q=($('q').value||'').toLowerCase()}catch(e){}for(var ci=0;ci<CITIES.length;ci++){var box=$('tbl'+ci);if(!box)continue;box.style.display=(CITIES[ci]===curCity)?'':'none';if(CITIES[ci]!==curCity)continue;var tr=box.getElementsByTagName('tr');for(var r=0;r<tr.length;r++){var t=tr[r].textContent||tr[r].innerText||'';tr[r].style.display=(t.toLowerCase().indexOf(q)>=0)?'':'none'}}}
+function money(n){var s=''+Math.round(n);return s.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' \u20BD'}
+function add(pi,si){for(var i=0;i<cart.length;i++){if(cart[i][0]===pi&&cart[i][1]===si){cart[i][2]++;save();drawCart();return}}cart.push([pi,si,1]);save();drawCart()}
+function clr(){cart=[];save();drawCart();var o=$('orderBox');if(o)o.innerHTML=''}
+function drawCart(){var box=$('cartBox');if(!box)return;if(!cart.length){box.innerHTML='<p class="muted">Пусто. Вернитесь на вкладку «Цены» и тапните по цене.</p>';return}var g={},total=0;for(var i=0;i<cart.length;i++){var it=cart[i];var pr=FACTOR[it[0]][it[1]];var st=STORES[it[1]][1];if(!g[st])g[st]=[];g[st].push([DATA[it[0]][0],pr,it[2]]);total+=pr*it[2]}var h='';for(var s in g){h+='<h3>'+s+'</h3>';for(var j=0;j<g[s].length;j++){var l=g[s][j];h+='<div class="cartline"><span>'+l[0]+'</span><span>'+money(l[1])+' × '+l[2]+'</span></div>'}}h+='<h3>Итого: '+money(total)+'</h3>';box.innerHTML=h}
+function order(){if(!cart.length){$('orderBox').innerHTML='<p class="muted">Корзина пуста</p>';return}var t='Заказ с сайта СтройМаркет ('+curCity+'):\n';var total=0,byS={};for(var i=0;i<cart.length;i++){var it=cart[i];var pr=FACTOR[it[0]][it[1]];if(!byS[it[1]])byS[it[1]]=[];byS[it[1]].push('- '+DATA[it[0]][0]+' × '+it[2]+' = '+(pr*it[2])+' руб');total+=pr*it[2]}for(var s in byS){t+='\n\n'+STORES[s][1]+' ('+STORES[s][2]+', тел '+(STORES[s][3]||'уточняется')+'):\n';t+=byS[s].join('\n')}t+='\n\nИТОГО: '+total+' руб';$('orderBox').innerHTML='<label>Текст заказа — скопируйте и отправьте в магазин:</label><textarea rows="12">'+t.split('<').join('&lt;')+'</textarea>'}
+function drawCalc(){var a=parseFloat($('calA').value)||0,t=parseFloat($('calT').value)||0;var k=$('calType').selectedIndex;var items=[];var q;
+q=a*t/1000*18/25;if(k===0)items=[['Цемент М500 (50 кг)',Math.ceil(q*0.5)],['Песок карьерный (м3)',Math.ceil(a*t/1000*0.05)]];
+q=a*t/1000*8.5/30;if(k===1)items=[['Штукатурка гипсовая (30 кг)',Math.ceil(q)],['Грунтовка глубокого проникновения (10 л)',Math.ceil(a/80)]];
+if(k===2)items=[['Минвата 100 мм (м2)',Math.ceil(a)],['Пеноплэкс 50 мм (м2)',Math.ceil(a)]];
+if(k===3)items=[['Вагонка сосна АВ (м2)',Math.ceil(a)],['Рейка 20х40 (м)',Math.ceil(a*2.5)]];
+curCalc=[];var h='';for(var i=0;i<items.length;i++){var nm=items[i][0],qty=items[i][1];if(qty<=0)continue;var pi=-1;for(var d=0;d<DATA.length;d++)if(DATA[d][0]===nm){pi=d;break}if(pi<0)continue;var best=-1,bp=1e9;for(var s=0;s<FACTOR[pi].length;s++){var p=FACTOR[pi][s];if(p>0&&p<bp){bp=p;best=s}}if(best<0)continue;h+='<div class="cartline"><span>'+nm+'</span><span>'+qty+' '+UNIT[DATA[pi][2]]+' · от '+money(bp)+'</span></div>';curCalc.push([pi,qty,best])}$('calcOut').innerHTML=h}
+function add2(pi,si){for(var i=0;i<cart.length;i++){if(cart[i][0]===pi&&cart[i][1]===si){cart[i][2]++;return}}cart.push([pi,si,1])}
+function calAdd(){for(var i=0;i<curCalc.length;i++){var it=curCalc[i];for(var j=0;j<it[1];j++)add2(it[0],it[2])}save();drawCart();go(1)}
+function init(){load();draw();drawCalc();drawCart()}
+init();}catch(e){var d=document.createElement('div');d.style.cssText='margin:12px;padding:12px;border:1px solid #c00;border-radius:10px;font-size:13px';d.innerHTML='Каталог работает, часть кнопок недоступна: '+e.message;document.body.insertBefore(d,document.body.firstChild);}
+</script>
+</body></html>
